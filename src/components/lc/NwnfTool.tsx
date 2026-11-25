@@ -15,10 +15,10 @@ import { money, SYMBOL, type Cur } from '../../lib/money';
 
 const pc = (k: keyof typeof P.nwnf.regimes) => `${Math.round(P.nwnf.regimes[k].capPct * 100)}%`;
 const R: Record<string, { label: string; cur: Cur; help: string }> = {
-  ew_pi: { label: 'England & Wales: injury or accident (CFA)', cur: 'GBP', help: `Conditional fee agreement (CFA): the success fee taken from your damages is capped at ${pc('ew_pi')} of damages for pain and past losses.` },
-  ew_dba_pi: { label: 'England & Wales: injury or accident (DBA)', cur: 'GBP', help: `Damages-based agreement (DBA): the lawyer’s share is capped at ${pc('ew_dba_pi')} of damages for pain and past losses, VAT included.` },
-  ew_dba_emp: { label: 'England & Wales: lost job or work claim (DBA)', cur: 'GBP', help: `Damages-based agreement (DBA): capped at ${pc('ew_dba_emp')} of what you recover, VAT included.` },
-  ew_dba_other: { label: 'England & Wales: other money claims (DBA)', cur: 'GBP', help: `Damages-based agreement (DBA): capped at ${pc('ew_dba_other')} of what you recover, VAT included.` },
+  ew_pi: { label: 'England & Wales: injury or accident (success fee)', cur: 'GBP', help: `Conditional fee agreement (CFA): the success fee taken from your damages is capped at ${pc('ew_pi')} of damages for pain and past losses.` },
+  ew_dba_pi: { label: 'England & Wales: injury or accident (share of damages)', cur: 'GBP', help: `Damages-based agreement (DBA): the lawyer’s share is capped at ${pc('ew_dba_pi')} of damages for pain and past losses, VAT included.` },
+  ew_dba_emp: { label: 'England & Wales: lost job or work claim', cur: 'GBP', help: `Damages-based agreement (DBA): capped at ${pc('ew_dba_emp')} of what you recover, VAT included.` },
+  ew_dba_other: { label: 'England & Wales: other money claims', cur: 'GBP', help: `Damages-based agreement (DBA): capped at ${pc('ew_dba_other')} of what you recover, VAT included.` },
   ca_on: { label: 'Ontario: contingency fee', cur: 'CAD', help: 'A percentage set in the Law Society’s standard form. No maximum percentage is prescribed, but the fee can never exceed what you recover. Not allowed in criminal or family matters.' },
   au: { label: 'Queensland: uplift fee', cur: 'AUD', help: `A fee worked out as a percentage of the award is banned. An uplift of up to ${pc('au')} of the legal costs (disbursements excluded) may be added if you win.` },
   ie: { label: 'Ireland: no win no fee', cur: 'EUR', help: 'Fees cannot be a percentage of your damages. Your solicitor is paid costs, mostly by the other side.' },

@@ -5,7 +5,7 @@ const D = (h: Helpers) => h.P.divorce as Record<string, { name: string; cur: str
 const fd = (h: Helpers, k: string) => { const x = D(h)[k]; return x.fee ? h.m(x.fee + (x.hearing ?? 0), x.cur as never) : 'no fee'; };
 
 export default defineGuide({
-  id: 'divorce-cost', group: 'court', order: 3, tool: 'divorce', outil: { juris: 'ew' },
+  id: 'divorce-cost', group: 'aid', order: 4, tool: 'divorce', outil: { juris: 'ew' },
   related: ['legal-aid-family-law', 'lawyer-fees', 'court-fees', 'solicitor-costs'],
   sources: ['ex50fam', 'scotFees', 'ssi2026', 'niDivorce', 'ieDivorce', 'ieDivorceWho', 'onDivorceFees', 'divorceAct', 'fcfcoaFees', 'nzFees', 'nzDivorce'],
   en: {

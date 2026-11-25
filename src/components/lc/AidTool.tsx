@@ -77,14 +77,14 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
     <Shell id={id}
       form={<>
         <SelectField id={`${id}-c`} label="Where your case is" value={c} onChange={changeCountry} options={(Object.keys(C) as Ctry[]).map((x) => ({ value: x, label: `${C[x].name} (${C[x].body})` }))} />
-        {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, divorce, debt, money claims and most work disputes are usually <strong>not</strong> covered. Fill this in only if your case is about housing, domestic abuse, a child at risk, or a crime.</p>}
+        {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, legal aid rarely pays for a divorce, a debt, a money claim or a work dispute. <strong>But if your husband, wife or partner has abused you</strong> (hit, threatened, or controlled your money), or a child is at risk, you may get it, divorce included. It also covers losing your home and crime. If that is you, fill this in. <a href="/en/legal-aid-family-law/" className="font-semibold underline">Legal aid for family cases →</a></p>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Toggle id={`${id}-couple`} label="Partner living with you? (Answer No if they are the other side in your case)" value={v.couple} onChange={(x) => set('couple', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />
           <NumberField id={`${id}-kids`} label={ie ? 'Dependants (children or adults)' : 'Children who depend on you'} value={n(v.kids)} onChange={(x) => set('kids', String(x))} max={12} />
         </div>
         <NumberField id={`${id}-gross`} label={`Money coming in ${K.per} before tax, you${i.couple ? ' and your partner' : ''}`} value={n(v.gross)} onChange={(x) => set('gross', String(x))} unit={SYMBOL[K.cur]} max={10_000_000}
           help={ew ? 'Before tax: wages, pension, benefits (some are ignored), maintenance you receive.' : c === 'nsw' ? 'Assessable income before tax, per week.' : 'Before tax, all household earnings and benefits.'} />
-        {ew && <Toggle id={`${id}-pass`} label="Do you get Universal Credit, Pension Guarantee Credit, Income Support, or income-based Jobseeker’s Allowance or ESA?" value={v.pass} onChange={(x) => set('pass', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />}
+        {ew && <Toggle id={`${id}-pass`} label="Do you get Universal Credit, Pension Guarantee Credit, Income Support, or income-based Jobseeker’s Allowance or Employment and Support Allowance (ESA)?" value={v.pass} onChange={(x) => set('pass', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />}
         {usesNet && !i.passported && <>
           <div className="grid gap-4 sm:grid-cols-2">
             <NumberField id={`${id}-tax`} label={ew ? 'Tax and National Insurance taken off (0 if none)' : 'Income tax, PRSI and USC taken off'} value={n(v.tax)} onChange={(x) => set('tax', String(x))} unit={SYMBOL[K.cur]} max={1_000_000} />
@@ -94,14 +94,15 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
           <NumberField id={`${id}-care`} label="Childcare you pay" value={n(v.care)} onChange={(x) => set('care', String(x))} unit={SYMBOL[K.cur]} max={1_000_000} />
         </>}
         {c !== 'nz' && <NumberField id={`${id}-cap`} label="Savings and other things of value (not your home)" value={n(v.cap)} onChange={(x) => set('cap', String(x))} unit={SYMBOL[K.cur]} max={100_000_000}
-          help={ew ? 'Savings, shares, a second property; not the equity in your home up to set limits, not what the case is about.' : 'Not your family home.'} />}
+          help={ew ? 'Savings, shares, a second property. Your own home usually does not count, nor what the case is about.' : 'Not your family home.'} />}
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
-        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example result (enter your own figures)'} value={Object.keys(touched).length ? verdict : `Example: ${verdict.toLowerCase()}`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Example only'} />
+        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Not your result yet: type your own figures above'} value={Object.keys(touched).length ? verdict : `Example person: ${verdict.toLowerCase()}`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Type your figures below'} />
         <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
         <Rows rows={rows} />
-        <Note>This checks money only. Legal aid also depends on the type of case and on its merits, which only the legal aid body decides.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
+        {ew && <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>}
+        <Note>This checks money only. Legal aid also depends on the type of case and on whether the case is strong enough, which only the legal aid body decides. Free advice: <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="underline">Citizens Advice</a>.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
         <Actions text={texte} />
       </>} />
   );

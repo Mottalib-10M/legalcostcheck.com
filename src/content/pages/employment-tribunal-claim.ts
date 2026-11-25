@@ -9,7 +9,7 @@ export default defineGuide({
     title: 'Employment Tribunal Claim 2026: ET1 Deadline, 6-Month Rule',
     description: 'Make an employment tribunal claim on time: the six-month limit since October 2026, how Acas early conciliation extends it, the ET1 form and what comes after.',
     h1: 'Employment tribunal claim: your last day to file',
-    intro: 'Before your employment tribunal claim, enter the date of your dismissal or of the act you complain about, and the Acas dates if you have them: you get the last day to file your ET1.',
+    intro: 'Lost your job? Enter the date you were dismissed and how long you worked there: you see whether you can claim and the last day to send your claim form (the ET1) to the employment tribunal, which is free.',
     resume: (h) => {
       const T = h.P.work.timeLimit;
       const ex = h.M.etDeadline(T.sixMonthsFrom);
@@ -27,7 +27,7 @@ export default defineGuide({
       const ex = ['2026-09-30', '2026-10-01', '2026-12-15'].map((d) => { const r = h.M.etDeadline(d); return [h.date(d), `${r.months} months less one day`, h.date(r.primary)]; });
       return `
 <h2>The time limit, before and after October 2026</h2>
-${h.table(['If dismissed on', 'Time limit', 'Deadline before the Acas pause'], ex, 'Standard time limit, England, Wales and Scotland', ['l', 'l', 'r'])}
+${h.table(['If dismissed on', 'Time limit', 'Basic deadline (Acas adds time on top)'], ex, 'Standard time limit, England, Wales and Scotland', ['l', 'l', 'r'])}
 <p>The change applies by date of the event, not date of filing: a dismissal the day before ${h.date(T.sixMonthsFrom)} keeps the old ${T.monthsOld}-month limit. Early conciliation then adds the paused days, as shown in the calculator and on the ${h.a('acas-early-conciliation', 'Acas early conciliation page')}.</p>
 
 <h2>Filing an employment tribunal claim (ET1), step by step</h2>

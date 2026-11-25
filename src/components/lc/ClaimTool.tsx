@@ -47,9 +47,8 @@ export default function ClaimTool({ id, country, juris, amount = EXAMPLE_CLAIM, 
         </>}
         result={<>
           <MentionExemple lang="en" touched={touched} suppose={`Example for a claim of ${amount.toLocaleString('en-GB')}`} />
-          <Head label="Small-claims forums that accept this amount" value={`${eligibles.length} of ${rows.length}`} />
-          <Rows rows={eligibles.slice(0, 4).map((r) => [r.J.short, moneyExact(r.c.total, r.J.cur)] as [string, string])} />
-          <Note>Total = cheapest filing fee plus any hearing fee. A dash means the amount is above that forum’s limit: the claim goes to a higher court with its own fees.{methodHref && <> <a href={methodHref} className="underline">How we read the fees</a>.</>}</Note>
+          <Head label="Courts and tribunals that take a claim this size" value={`${eligibles.length} of ${rows.length}`} sub="Each one’s fees are in the table above." />
+          <Note>A “—” in the table means the amount is above that court’s small-claims limit: the claim would go to a higher court with its own fees.{methodHref && <> <a href={methodHref} className="underline">How we read the fees</a>.</>}</Note>
         </>} />
     );
   }

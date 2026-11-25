@@ -38,7 +38,7 @@ function CanClaim({ yes, dd }: { yes: boolean; dd: string }) {
   const W = P.work.awards;
   const need = dur(qualifyingYears(dd));
   return yes
-    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it.</p>
+    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide.</p>
     : <p data-verdict className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Can you claim? Not for ordinary unfair dismissal.</strong> For a dismissal on {d(dd)} you need {need} with the employer{dd < W.qualifyingNewFrom ? ` (${dur(W.qualifyingYearsNew)} only for dismissals from ${d(W.qualifyingNewFrom)}, as announced)` : ''}. You can still claim with no minimum service if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay.</p>;
 }
 
@@ -62,8 +62,8 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
         <SelectField id={`${id}-sv`} label="How long did you work for this employer?" value={v.sv} onChange={(x) => set("sv", x)} options={SERVICE()} />
         <Toggle id={`${id}-ec`} label="Have you contacted Acas?" value={v.ec} onChange={(x) => set('ec', x)} options={[{ value: '0', label: 'Not yet' }, { value: '1', label: 'Yes' }]} />
         {v.ec === '1' && <div className="grid gap-4 sm:grid-cols-2">
-          <DateField id={`${id}-a`} label="Day A: you notified Acas" value={v.a} onChange={(x) => set('a', x)} />
-          <DateField id={`${id}-b`} label="Day B: certificate received" value={v.b} onChange={(x) => set('b', x)} help={`Conciliation can last up to ${T.ecMaxWeeks} weeks.`} />
+          <DateField id={`${id}-a`} label="Date you contacted Acas" value={v.a} onChange={(x) => set('a', x)} />
+          <DateField id={`${id}-b`} label="Date on your Acas certificate" value={v.b} onChange={(x) => set('b', x)} help={`Conciliation can last up to ${T.ecMaxWeeks} weeks.`} />
         </div>}
       </>}
       result={<>
@@ -73,7 +73,10 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
         <Rows rows={rows} />
         {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step: tell Acas, the free government conciliation service, before {d(r.primary)}. It takes about ten minutes online, it is required before most claims, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
         <p className="mt-2 text-sm text-navy-900">Making a claim to the employment tribunal is free: no fee to file, no fee for the hearing.</p>
-        <Note>Estimate for England, Wales and Scotland under the Employment Rights Act 1996, s.207B. Some claims (redundancy pay, equal pay) have other limits. Do not wait for the last day.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <p className="mt-2 text-sm font-semibold text-navy-900">Do not wait for the last day: a claim one day late is usually refused.</p>
+        <a href="/en/employment-tribunal/" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next: what could you win? →</a>
+        <a href="/en/no-win-no-fee-work-solicitors/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Using a no win no fee lawyer? See what they can take →</a>
+        <Note>Estimate for England, Wales and Scotland (Employment Rights Act 1996). Some claims (redundancy pay, equal pay) have other limits.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Employment tribunal: last day to file ${d(r.final)}.`} />
       </>} />
   );
@@ -84,7 +87,7 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
   const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', loss: '15000', dd: __BUILD_DAY__ });
   const dd = ok(v.dd) ? v.dd : __BUILD_DAY__;
   const r = unfairAward(n(v.age), n(v.yrs), n(v.wk), n(v.loss), dd);
-  const capLabel = { statutory: `Cut to the ${money(W.compCap, 'GBP')} statutory cap`, pay52: `Cut to 52 weeks’ gross pay (${money(52 * n(v.wk), 'GBP')})`, none: 'Under both caps', uncapped: 'No cap for dismissals from 1 January 2027 (as announced)' }[r.capApplied];
+  const capLabel = { statutory: `Cut to the ${money(W.compCap, 'GBP')} statutory cap`, pay52: `Cut to 52 weeks’ gross pay (${money(52 * n(v.wk), 'GBP')})`, none: 'Not reached', uncapped: 'No cap for dismissals from 1 January 2027 (as announced)' }[r.capApplied];
   return (
     <Shell id={id}
       form={<>
@@ -93,7 +96,7 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
           <NumberField id={`${id}-yrs`} label="Complete years with this employer" value={n(v.yrs)} onChange={(x) => set('yrs', String(x))} unit="years" max={60} help={`Only the last ${W.maxYears} count.`} />
         </div>
         <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
-        <NumberField id={`${id}-loss`} label="Earnings and benefits lost so far and expected" value={n(v.loss)} onChange={(x) => set('loss', String(x))} unit="£" max={10_000_000} help="Net of what you earn in a new job. Tribunals expect you to look for work." />
+        <NumberField id={`${id}-loss`} label="Earnings and benefits lost so far and expected" value={n(v.loss)} onChange={(x) => set('loss', String(x))} unit="£" max={10_000_000} help="Your weekly pay × the weeks you expect to be out of work, minus any new pay. Tribunals expect you to look for work." />
         <DateField id={`${id}-dd`} label="Date of dismissal" value={v.dd} onChange={(x) => set('dd', x)} />
       </>}
       result={<>
@@ -101,9 +104,9 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
         <CanClaim yes={r.qualifies} dd={dd} />
         <Head label="Possible award, before any reduction" value={money(r.total, 'GBP')} />
         <Rows rows={[
-          ['Basic award', `${money(r.basic, 'GBP')} (${r.weeksBasic} weeks × ${money(r.weekUsed, 'GBP')})`],
-          ['Compensatory award', money(r.compensatory, 'GBP')],
-          ['Cap', capLabel],
+          ['Basic award (for your years of service)', `${money(r.basic, 'GBP')} (${r.weeksBasic} weeks × ${money(r.weekUsed, 'GBP')})`],
+          ['Compensation for lost pay (compensatory award)', money(r.compensatory, 'GBP')],
+          ['Legal limit', capLabel],
           ['Total', money(r.total, 'GBP'), true],
         ]} />
         <Note>Tribunals reduce awards for contributory fault, failure to mitigate or an unreasonable refusal of Acas’s Code; they can add up to 25% if the employer ignored it. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>

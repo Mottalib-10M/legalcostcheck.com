@@ -40,6 +40,15 @@ const themes = navCategories(lang, false);
   <div data-outil class="carte-outil relative -mt-12 mb-4">
     <ClaimTool client:load id="accueil" methodHref={route('method', lang)} />
   </div>
+  <div class="mt-4 rounded-lg border-l-4 border-navy-700 bg-navy-50 p-4 text-sm text-navy-900">
+    <p class="font-semibold">Before you file a small claim:</p>
+    <ol class="mt-1 list-decimal pl-5">
+      <li>Write to them first and give them 14 days to pay. The court expects it.</li>
+      <li>Check they can actually pay: winning does not force the money out of them, and enforcing a judgment costs extra.</li>
+      <li>Most debts must be claimed within 6 years.</li>
+    </ol>
+    <p class="mt-2"><strong>Lost your job or owed wages by an employer?</strong> This court is not for you: go to the employment tribunal, which is free. <a href={route('employment-tribunal-claim', lang)} class="font-semibold text-accent-700 underline">Check your deadline →</a></p>
+  </div>
   <Clamp text={x.resume(H)} lang={lang} id="clamp-home" sentences={2} class="mt-8" />
   <p class="mt-3 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, an independent publisher with no link to any law firm or claims company.</p>
   <nav class="section-alt -mx-4 mt-8 px-4 py-6" aria-label="Other legal costs">

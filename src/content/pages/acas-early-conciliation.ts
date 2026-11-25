@@ -9,7 +9,7 @@ export default defineGuide({
     title: 'Acas Early Conciliation 2026: How It Extends Your Deadline',
     description: 'Acas early conciliation explained: free, up to 12 weeks, it pauses the employment tribunal time limit between Day A and Day B, then adds a month after it.',
     h1: 'Acas early conciliation and your tribunal deadline',
-    intro: 'Acas early conciliation pauses your deadline. Enter the date of the event, the day you notified Acas (Day A) and the day you got the certificate (Day B): you see exactly how far your deadline moves.',
+    intro: 'Acas early conciliation pauses your deadline. Enter the date of the event, the day you contacted Acas and the date on your Acas certificate: you see exactly how far your deadline moves.',
     resume: (h) => {
       const T = h.P.work.timeLimit;
       const r = h.M.etDeadline('2026-10-15', '2027-04-05', '2027-04-10');
@@ -28,7 +28,7 @@ export default defineGuide({
       const b = h.M.etDeadline('2026-10-15', '2026-11-01', '2026-11-20');
       return `
 <h2>Two examples of the extension</h2>
-${h.table(['Event', 'Day A', 'Day B', 'Days paused', 'Rule applied', 'Last day to file'], [
+${h.table(['Event', 'Contacted Acas (Day A)', 'Certificate date (Day B)', 'Days paused', 'Rule applied', 'Last day to file'], [
   [h.date('2026-10-15'), h.date('2026-11-01'), h.date('2026-11-20'), String(b.paused), b.oneMonthRule ? 'One month after Day B' : 'Limit + paused days', h.date(b.final)],
   [h.date('2026-10-15'), h.date('2027-04-05'), h.date('2027-04-10'), String(a.paused), a.oneMonthRule ? 'One month after Day B' : 'Limit + paused days', h.date(a.final)],
 ], `Standard ${T.monthsNew}-month limit for events from ${h.date(T.sixMonthsFrom)}`, ['l', 'l', 'l', 'r', 'l', 'r'])}

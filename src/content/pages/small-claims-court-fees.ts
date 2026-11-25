@@ -5,7 +5,7 @@ import { EXAMPLE_CLAIM as X, type JurisId } from '../../lib/engine/courts';
 const f = (h: Helpers, id: JurisId, a: number) => h.m(h.M.claimCost(id, a).cheapest, h.M.JURIS[id].cur as never);
 const grille = (h: Helpers) => h.table(
   ['Court or tribunal', ...[500, X, 7500, 15000].map((a) => h.num(a))],
-  h.M.JURIS_IDS.map((id) => [h.M.JURIS[id].short, ...[500, X, 7500, 15000].map((a) => (h.M.claimCost(id, a).overLimit && !h.M.JURIS[id].overOk ? 'over the limit' : f(h, id, a)))]),
+  h.M.JURIS_IDS.map((id) => [h.M.JURIS[id].short, ...[500, X, 7500, 15000].map((a) => (h.M.claimCost(id, a).overLimit ? (h.M.JURIS[id].overOk ? `${f(h, id, a)} (above small claims)` : 'over the limit') : f(h, id, a)))]),
   'Fee to file, by amount claimed in local currency. Hearing fees, where charged, come on top.',
   ['l', 'r', 'r', 'r', 'r'],
 );
@@ -31,7 +31,7 @@ export default defineGuide({
     body: (h) => `
 <h2>Small claims court fees for four common amounts</h2>
 ${grille(h)}
-<p>The figures are what you pay to start the claim, read from each court’s fee schedule; where a tribunal charges less online, the online fee is shown. A dash of “over the limit” means the claim would have to go to a higher court with its own, higher fees.</p>
+<p>The figures are what you pay to start the claim, read from each court’s fee schedule; where a tribunal charges less online, the online fee is shown. “Over the limit” means the claim would have to go to a higher court with its own, higher fees.</p>
 
 <h2>Three things the fee does not tell you</h2>
 <h3>1. Whether you get your costs back</h3>

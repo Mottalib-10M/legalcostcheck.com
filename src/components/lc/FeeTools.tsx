@@ -92,10 +92,10 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
   const court = K.fee + (K.hearing ?? 0) + fin;
   const lawyer = n(v.h) * n(v.r);
   const total = court + lawyer;
-  const finOpts = [{ value: '0', label: 'Nothing to share, or no order needed' }, ...(K.consent ? [{ value: '1', label: 'We agree; the court records it (consent order)' }] : []), ...(K.contested ? [{ value: '2', label: 'We disagree; the court decides' }] : [])];
+  const finOpts = [{ value: '0', label: 'Nothing to split (no house, savings or pension)' }, ...(K.consent ? [{ value: '1', label: 'We agree on money; the court makes it official' }] : []), ...(K.contested ? [{ value: '2', label: 'We disagree on money; a judge decides' }] : [])];
   const rows: Array<[string, string] | [string, string, boolean]> = [['Application fee', K.fee ? money(K.fee, K.cur) : 'No court fee']];
   if (K.hearing) rows.push([j === 'on' ? 'Fee to place it on the list for hearing' : 'Hearing fee', money(K.hearing, K.cur)]);
-  if (fin) rows.push(['Financial order fee', money(fin, K.cur)]);
+  if (fin) rows.push(['Fee to make the money deal official (financial order)', money(fin, K.cur)]);
   if (lawyer) rows.push(['Lawyer (hours × rate)', money(lawyer, K.cur)]);
   rows.push(['Total', money(total, K.cur), true]);
   return (
@@ -111,11 +111,13 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a divorce in ${D[juris]?.name ?? ''} without a lawyer`} />
         <Head label="Court fees, plus any lawyer" value={money(total, K.cur)} sub={K.name} />
+        {j === 'ew' && <p className="mt-2 text-sm font-semibold text-navy-900">Low income or Pension Credit? You may pay less, or nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
+        <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>
         {K.reduced && <Note>Reduced fee of {money(K.reduced, K.cur)} if you hold a concession card or show financial hardship (both spouses, for a joint application).</Note>}
         {K.fee2027 && <Note>From 1 April 2027 this fee becomes {money(K.fee2027, K.cur)}.</Note>}
         {K.separation && <Note>Separation required first: {K.separation}.</Note>}
-        <Note>Court fees in force today. Can’t afford it? In England and Wales, <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">Help with Fees</a> can cut or remove the fee on a low income or certain benefits; other countries have their own fee help. Free advice: Citizens Advice, law centres.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Note>Court fees in force today. Can’t afford it? In England and Wales, <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">Help with Fees</a> can cut or remove the fee on a low income or certain benefits; other countries have their own fee help. Free advice: Citizens Advice, law centres. No win no fee is not used for divorce.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Divorce in ${K.name}: ${money(total, K.cur)}.`} />
       </>} />
   );
