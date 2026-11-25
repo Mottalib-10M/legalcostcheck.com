@@ -1,5 +1,5 @@
-interface Props { id: string; label: string; options: Array<{ value: string; label: string }>; value: string; onChange: (v: string) => void; className?: string }
-export default function Toggle({ id, label, options, value, onChange, className = '' }: Props) {
+interface Props { id: string; label: string; options: Array<{ value: string; label: string }>; value: string; onChange: (v: string) => void; className?: string; help?: string }
+export default function Toggle({ id, label, options, value, onChange, className = '', help }: Props) {
   return (
     <div className={`grid grid-rows-subgrid row-span-3 content-start gap-y-0 ${className}`} role="group" aria-labelledby={`${id}-label`}>
       <span id={`${id}-label`} className="mb-1 block text-sm font-medium text-navy-700">{label}</span>
@@ -9,6 +9,7 @@ export default function Toggle({ id, label, options, value, onChange, className 
             className={`h-full whitespace-nowrap rounded-md px-4 text-sm font-semibold transition-colors ${value === o.value ? 'bg-accent-600 text-white' : 'border border-navy-200 text-navy-800 hover:bg-navy-50'}`}>{value === o.value ? `✓ ${o.label}` : o.label}</button>
         ))}
       </div>
+      {help && <p className="mt-1 text-xs text-navy-700">{help}</p>}
     </div>
   );
 }

@@ -6,7 +6,7 @@ export interface AidInput {
   capital: number; passported: boolean; employed: boolean;
 }
 export type AidVerdict = 'free' | 'contribution' | 'no' | 'passported';
-export interface AidResult { verdict: AidVerdict; disposable: number; grossLimit: number; disposableLimit: number; capitalLimit: number; contribution: number; reason: string; period: 'month' | 'year' }
+export interface AidResult { verdict: AidVerdict; disposable: number; grossLimit: number; disposableLimit: number; capitalLimit: number; contribution: number; reason: string; period: 'month' | 'year'; housingCounted?: number }
 
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
@@ -17,6 +17,7 @@ export function aidEW(i: AidInput): AidResult {
   const base = { grossLimit, disposableLimit: E.disposableMonthly, capitalLimit: E.capital, period: 'month' as const };
   // Logement plafonné seulement pour une personne seule sans personne à charge.
   const housing = !i.couple && i.children === 0 ? Math.min(i.housing, E.housingCapSingle) : i.housing;
+  Object.assign(base, { housingCounted: housing });
   const disposable = r2(Math.max(0, i.gross - i.tax - housing - i.childcare - (i.employed ? E.employmentAllowance : 0) - (i.couple ? E.partnerAllowance : 0) - i.children * E.childAllowance));
   if (i.passported) return { ...base, verdict: i.capital > E.capital ? 'no' : 'passported', disposable, contribution: 0, reason: i.capital > E.capital ? 'capital' : 'passported' };
   if (i.gross > grossLimit) return { ...base, verdict: 'no', disposable, contribution: 0, reason: 'gross' };

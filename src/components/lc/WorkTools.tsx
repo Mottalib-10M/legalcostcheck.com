@@ -57,9 +57,9 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
   return (
     <Shell id={id}
       form={<>
-        <DateField id={`${id}-ev`} label="Date of dismissal, or of the act you complain about" value={v.ev} onChange={(x) => set('ev', x)} help={`From ${d(T.sixMonthsFrom)} most claims have ${T.monthsNew} months less one day; before, ${T.monthsOld} months.`} />
+        <DateField id={`${id}-ev`} label="Date of dismissal, or of the act you complain about" value={v.ev} onChange={(x) => set('ev', x)} help={`Usually your last day of employment. From ${d(T.sixMonthsFrom)} most claims have ${T.monthsNew} months less one day; before, ${T.monthsOld} months.`} />
         <SelectField id={`${id}-sv`} label="How long did you work for this employer?" value={v.sv} onChange={(x) => set("sv", x)} options={SERVICE()} />
-        <Toggle id={`${id}-ec`} label="Have you contacted Acas?" value={v.ec} onChange={(x) => set('ec', x)} options={[{ value: '0', label: 'Not yet' }, { value: '1', label: 'Yes' }]} />
+        <Toggle id={`${id}-ec`} label="Have you contacted Acas (the free service you must contact before a claim)?" value={v.ec} onChange={(x) => set('ec', x)} options={[{ value: '0', label: 'Not yet' }, { value: '1', label: 'Yes' }]} />
         {v.ec === '1' && <div className="grid gap-4 sm:grid-cols-2">
           <DateField id={`${id}-a`} label="Date you contacted Acas" value={v.a} onChange={(x) => set('a', x)} />
           <DateField id={`${id}-b`} label="Date on your Acas certificate" value={v.b} onChange={(x) => set('b', x)} help={`Conciliation can last up to ${T.ecMaxWeeks} weeks.`} />
@@ -73,7 +73,8 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
         {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step, this week: tell Acas, the free government conciliation service. It takes about ten minutes online, you usually cannot file without it, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
         <p className="mt-2 text-sm text-navy-900">Making a claim to the employment tribunal is free: no fee to file, no fee for the hearing.</p>
         <p className="mt-2 text-sm font-semibold text-navy-900">Do not wait for the last day: a claim one day late is usually refused.</p>
-        <a href="/en/employment-tribunal/" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next: what could you win? →</a>
+        {v.ec !== '1' && <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Contact Acas now (free, about 10 minutes) →</a>}
+        <a href="/en/employment-tribunal/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Then: what could you win? →</a>
         <a href="/en/no-win-no-fee-work-solicitors/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Using a no win no fee lawyer? See what they can take →</a>
         <Note>Estimate for England, Wales and Scotland (Employment Rights Act 1996). Some claims (redundancy pay, equal pay) have other limits.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Employment tribunal: last day to file ${d(r.final)}.`} />
@@ -94,14 +95,14 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
           <NumberField id={`${id}-age`} label="Your age at dismissal" value={n(v.age)} onChange={(x) => set('age', String(x))} unit="years" max={100} />
           <NumberField id={`${id}-yrs`} label="Complete years with this employer" value={n(v.yrs)} onChange={(x) => set('yrs', String(x))} unit="years" max={60} help={`Only the last ${W.maxYears} count.`} />
         </div>
-        <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
+        <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Before tax. Hours vary? Use your average over the last 12 weeks. Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
         <NumberField id={`${id}-loss`} label="Earnings and benefits lost so far and expected" value={n(v.loss)} onChange={(x) => set('loss', String(x))} unit="£" max={10_000_000} help="Your weekly pay × the weeks you expect to be out of work, minus any new pay. Tribunals expect you to look for work." />
         <DateField id={`${id}-dd`} label="Date of dismissal" value={v.dd} onChange={(x) => set('dd', x)} />
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose="Example for a 45-year-old with 6 years’ service on £650 a week" />
         <CanClaim yes={r.qualifies} dd={dd} />
-        <Head label="Possible award, before any reduction" value={money(r.total, 'GBP')} />
+        <Head label={Object.keys(touched).length ? 'Possible award, before any reduction' : `Example (age ${v.age}, ${v.yrs} years, ${money(n(v.wk), 'GBP')} a week): possible award`} value={money(r.total, 'GBP')} />
         <Rows rows={[
           ['Basic award (for your years of service)', `${money(r.basic, 'GBP')} (${r.weeksBasic} weeks × ${money(r.weekUsed, 'GBP')})`],
           ['Compensation for lost pay (compensatory award)', money(r.compensatory, 'GBP')],

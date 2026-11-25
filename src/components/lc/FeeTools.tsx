@@ -114,6 +114,7 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
         {j === 'ew' && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and little savings? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
         <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>
+        {!fin && (K.consent || K.contested) ? <p className="mt-2 text-sm text-navy-900">Need to split a house, savings or a work pension? Add {K.consent ? money(K.consent, K.cur) : ''}{K.consent && K.contested ? ' if you both agree, ' : ''}{K.contested ? `${money(K.contested, K.cur)} if not` : ''}, plus any solicitor.</p> : null}
         {K.reduced && <Note>Reduced fee of {money(K.reduced, K.cur)} if you hold a concession card or show financial hardship (both spouses, for a joint application).</Note>}
         {K.fee2027 && <Note>From 1 April 2027 this fee becomes {money(K.fee2027, K.cur)}.</Note>}
         {K.separation && <Note>Separation required first: {K.separation}.</Note>}
