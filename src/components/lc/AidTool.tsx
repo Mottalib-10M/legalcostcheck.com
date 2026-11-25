@@ -98,7 +98,7 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
-        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Not your result yet: type your own figures above'} value={Object.keys(touched).length ? verdict : `Example person: ${verdict.toLowerCase()}`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Type your figures below'} />
+        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example person, not you'} value={verdict} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Type your figures below'} />
         <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
         <Rows rows={rows} />
         {ew && <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>}
