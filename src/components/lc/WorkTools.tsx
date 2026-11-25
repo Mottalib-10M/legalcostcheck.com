@@ -38,7 +38,7 @@ function CanClaim({ yes, dd, field = 'Choose your length of service above' }: { 
   const W = P.work.awards;
   const need = dur(qualifyingYears(dd));
   return yes
-    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide: an employer can only dismiss fairly for conduct, capability, redundancy, a legal bar or another substantial reason, after a fair process (warning, meeting, appeal). A false reason or no fair process may be unfair; Acas can tell you if you have a case.<br /><strong>Less than {need}?</strong> You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. {field}.</p>
+    ? <div data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes</strong>: you have the {need} with the employer needed to claim unfair dismissal. Whether it was unfair is for the tribunal to decide.<details className="mt-1"><summary className="cursor-pointer font-semibold underline">What makes a dismissal unfair?</summary>An employer can only dismiss fairly for conduct, capability, redundancy, a legal bar or another substantial reason, after a fair process (warning, meeting, appeal). A false reason or no fair process may be unfair; Acas can tell you if you have a case. Less than {need}? You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. {field}.</details></div>
     : <p data-verdict className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Can you claim? Not for ordinary unfair dismissal.</strong> For a dismissal on {d(dd)} you need {need} with the employer{dd < W.qualifyingNewFrom ? ` (${dur(W.qualifyingYearsNew)} only for dismissals from ${d(W.qualifyingNewFrom)}, as announced)` : ''}. You can still claim with no minimum service if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay.</p>;
 }
 
@@ -53,7 +53,7 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
   if (withEc && !r.ecValid) rows.push(['Early conciliation', 'Started after the time limit: it does not extend it']);
   if (withEc && r.ecValid) rows.push(['Days paused by conciliation', `${r.paused} days`], ['Rule applied', r.oneMonthRule ? 'One month after the certificate (the later date)' : 'Time limit + paused days']);
   if (withEc) rows.push(['Last day to file your claim (form ET1)', d(r.final), true]);
-  else rows.push(['Time limit', `${r.months} months less one day`], ['Acas', 'Contacting Acas adds extra days: enter its dates to see the new last day']);
+  else rows.push(['Time limit', `${r.months} months less one day`], ['Acas', 'Contacting Acas pauses your deadline. Once you have, choose “Yes” above and add its dates']);
   return (
     <Shell id={id}
       form={<>
@@ -113,7 +113,7 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
         ]} />
         <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: contact Acas (free, about 10 minutes) →</a>
         <a href="/en/employment-tribunal-claim/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Check your deadline →</a>
-        <Note>The tribunal can pay less if you were partly to blame or did not look for a new job, and up to 25% more if the employer skipped the fair steps in the Acas Code (warning, meeting, right to appeal). Basic award: 1½ weeks’ pay per year of service from age 41, 1 week from 22 to 40, ½ week under 22. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Note>The tribunal can pay less if you were partly to blame or did not look for a new job, and up to 25% more if the employer skipped the fair steps in the Acas Code (warning, meeting, right to appeal). If you lose: no tribunal fee, and you normally do not pay your employer’s legal costs (only in rare cases, such as a hopeless claim). Basic award: 1½ weeks’ pay per year of service from age 41, 1 week from 22 to 40, ½ week under 22. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Unfair dismissal estimate: ${money(r.total, 'GBP')}.`} />
       </>} />
   );
