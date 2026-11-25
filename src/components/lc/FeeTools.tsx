@@ -92,7 +92,7 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
   const court = K.fee + (K.hearing ?? 0) + fin;
   const lawyer = n(v.h) * n(v.r);
   const total = court + lawyer;
-  const finOpts = [{ value: '0', label: 'Nothing to split (no house, savings or pension)' }, ...(K.consent ? [{ value: '1', label: 'We agree on money; the court makes it official' }] : []), ...(K.contested ? [{ value: '2', label: 'We disagree on money; a judge decides' }] : [])];
+  const finOpts = [{ value: '0', label: 'No, nothing to share' }, ...(K.consent ? [{ value: '1', label: 'Yes, and we agree' }] : []), ...(K.contested ? [{ value: '2', label: 'Yes, and we don’t agree' }] : [])];
   const rows: Array<[string, string] | [string, string, boolean]> = [['Application fee', K.fee ? money(K.fee, K.cur) : 'No court fee']];
   if (K.hearing) rows.push([j === 'on' ? 'Fee to place it on the list for hearing' : 'Hearing fee', money(K.hearing, K.cur)]);
   if (fin) rows.push(['Fee to make the money deal official (financial order)', money(fin, K.cur)]);
@@ -102,7 +102,7 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
     <Shell id={id}
       form={<>
         <SelectField id={`${id}-j`} label="Where you divorce" value={j} onChange={(x) => set('j', x)} options={Object.keys(D).map((x) => ({ value: x, label: D[x].name }))} />
-        {finOpts.length > 1 && <SelectField id={`${id}-fin`} label="Do you agree on the house and money?" value={v.fin} onChange={(x) => set('fin', x)} options={finOpts} />}
+        {finOpts.length > 1 && <SelectField id={`${id}-fin`} label="Is there a house, savings or a pension to share?" value={v.fin} onChange={(x) => set('fin', x)} options={finOpts} help="Your State Pension is not shared; a work or private pension can be." />}
         <div className="grid gap-4 sm:grid-cols-2">
           <NumberField id={`${id}-h`} label="Lawyer hours (0 if you do it yourself)" value={n(v.h)} onChange={(x) => set('h', String(x))} unit="h" max={10000} decimals={1} />
           <NumberField id={`${id}-r`} label="Lawyer’s hourly rate" help={<>Not sure? A simple agreed divorce is often a fixed fee; see <a href="/en/solicitor-costs/" className="underline">typical solicitor rates</a>.</>} value={n(v.r)} onChange={(x) => set('r', String(x))} unit={SYMBOL[K.cur]} max={100000} />
@@ -111,7 +111,7 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a divorce in ${D[juris]?.name ?? ''} without a lawyer`} />
         <Head label="Court fees, plus any lawyer" value={money(total, K.cur)} sub={K.name} />
-        {j === 'ew' && <p className="mt-2 text-sm font-semibold text-navy-900">Low income or Pension Credit? You may pay less, or nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
+        {j === 'ew' && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and little savings? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
         <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>
         {K.reduced && <Note>Reduced fee of {money(K.reduced, K.cur)} if you hold a concession card or show financial hardship (both spouses, for a joint application).</Note>}

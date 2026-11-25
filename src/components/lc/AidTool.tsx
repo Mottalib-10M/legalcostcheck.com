@@ -66,18 +66,18 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
     nswTest: 'Under the Legal Aid NSW income limit; the assets test is checked separately.',
   };
   const rows: Array<[string, string] | [string, string, boolean]> = [];
-  if (ew && !i.passported) rows.push(['Gross income limit', `${m(r.grossLimit)} ${K.per}`]);
-  if (usesNet) rows.push(['Money left after essentials (disposable income)', `${m(r.disposable)} ${K.per}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
+  if (ew && !i.passported) rows.push(['Your income before tax', `${m(i.gross)} ${K.per}`], ['Limit for income before tax', `${m(r.grossLimit)} ${K.per}`]);
+  if (usesNet) rows.push(['Your money left after rent, tax and essentials', `${m(r.disposable)} ${K.per}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
   else rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
   if (r.capitalLimit) rows.push(['Savings limit', m(r.capitalLimit)]);
-  if (r.contribution && ew) rows.push(['Monthly contribution', m(r.contribution), true]);
+  if (r.contribution && ew) rows.push(['Part you would pay each month (contribution)', m(r.contribution), true]);
   const texte = `${K.name} legal aid money test: ${verdict}. ${reason[r.reason] ?? ''}`;
 
   return (
     <Shell id={id}
       form={<>
         <SelectField id={`${id}-c`} label="Where your case is" value={c} onChange={changeCountry} options={(Object.keys(C) as Ctry[]).map((x) => ({ value: x, label: `${C[x].name} (${C[x].body})` }))} />
-        {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, legal aid rarely pays for a divorce, a debt, a money claim or a work dispute. <strong>But if your husband, wife or partner has abused you</strong> (hit, threatened, or controlled your money), or a child is at risk, you may get it, divorce included. It also covers losing your home and crime. If that is you, fill this in. <a href="/en/legal-aid-family-law/" className="font-semibold underline">Legal aid for family cases →</a></p>}
+        {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, legal aid rarely pays for a divorce, a debt, a money claim or a work dispute. <strong>But if your husband, wife or partner has abused you</strong> (hit, threatened, or controlled your money), or a child is at risk, you may get it, divorce included. It also covers losing your home and crime. If that is you, fill this in. <a href="/en/legal-aid-family-law/" className="font-semibold underline">Legal aid for family cases →</a><br /><strong>No abuse?</strong> Legal aid will almost never pay for your divorce, but on a low income or Pension Credit you may pay little or nothing to the court: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="font-semibold underline">check Help with Fees →</a></p>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Toggle id={`${id}-couple`} label="Partner living with you? (Answer No if they are the other side in your case)" value={v.couple} onChange={(x) => set('couple', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />
           <NumberField id={`${id}-kids`} label={ie ? 'Dependants (children or adults)' : 'Children who depend on you'} value={n(v.kids)} onChange={(x) => set('kids', String(x))} max={12} />
@@ -98,11 +98,12 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
-        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example (not you)'} value={verdict} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Type yours below'} />
+        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Your answer'} value={Object.keys(touched).length ? verdict : 'Type your own figures'} sub={Object.keys(touched).length ? undefined : `The figures shown are an example person’s: ${verdict.toLowerCase()}.`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Type yours below'} />
         <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
         <Rows rows={rows} />
-        {ew && <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>}
-        <Note>This checks money only. Legal aid also depends on the type of case and on whether the case is strong enough, which only the legal aid body decides. Free advice: <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="underline">Citizens Advice</a>.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
+        {ew && Object.keys(touched).length > 0 && r.verdict !== 'no' ? <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>
+          : <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>}
+        <Note>This checks money only. Legal aid also depends on the type of case and on whether the case is strong enough, which only the legal aid body decides.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
         <Actions text={texte} />
       </>} />
   );

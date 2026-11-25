@@ -5,7 +5,7 @@ export default defineGuide({
   related: ['legal-aid', 'legal-aid-family-law', 'divorce-cost', 'court-fees'],
   sources: ['laaMeans', 'keycard', 'ieLab', 'ieLabContrib', 'laoCert', 'laoDuty', 'lanswIncome', 'lanswAssets', 'nzLaElig'],
   en: {
-    slug: 'legal-aid-eligibility', nav: 'Legal aid eligibility', card: 'The civil legal aid money test, line by line, with the monthly contribution.',
+    slug: 'legal-aid-eligibility', nav: 'Can I get legal aid? (money test)', card: 'The civil legal aid money test, line by line, with the monthly contribution.',
     title: 'Legal Aid Eligibility 2026: Income and Savings Limits Check',
     description: 'Check legal aid eligibility: gross and disposable income limits, allowances for a partner and children, the savings limit and the monthly contribution you pay.',
     h1: 'Legal aid eligibility: the income and savings test',
@@ -38,7 +38,7 @@ export default defineGuide({
 ${h.table(['Disposable income a month', 'Contribution'], L.bands.map((b, i) => {
   const next = L.bands[i + 1];
   return [next ? `${h.m(b.from, 'GBP')} to ${h.m(next.from - 1, 'GBP')}` : `${h.m(b.from, 'GBP')} to ${h.m(L.disposableMonthly, 'GBP')}`, `${b.fixed ? `${h.m(b.fixed, 'GBP', 2)} + ` : ''}${h.pct(b.rate)} of income over ${h.m(b.over, 'GBP')}`];
-}), `${L.keycard}, from ${h.date(L.from)}; no contribution is asked below the first band`, ['l', 'l'])}
+}), `Official Legal Aid Agency table, from ${h.date(L.from)}; no contribution is asked below the first band. Each band’s percentage is worked out on income above a figure a little below the band’s start, as the official table does.`, ['l', 'l'])}
 
 ${h.repli('Ireland, Ontario, New South Wales or New Zealand: the limits', `<p><strong>Ireland:</strong> disposable income under ${h.m(h.P.legalAid.ie.disposableLimit, 'EUR')} a year and capital under ${h.m(h.P.legalAid.ie.capitalLimit, 'EUR')}, after allowances of ${h.m(h.P.legalAid.ie.partnerAllowance, 'EUR')} for a spouse or partner and ${h.m(h.P.legalAid.ie.dependantAllowance, 'EUR')} per dependant, and housing costs up to ${h.m(h.P.legalAid.ie.housingCap, 'EUR')}.</p>
 ${h.table(['Household size', 'Ontario, family certificate (gross a year)', 'New Zealand, single applicant (gross a year)'], h.P.legalAid.on.family.map((v, i) => [i === 4 ? '5 or more' : String(i + 1), h.m(v, 'CAD'), h.m(h.P.legalAid.nz.single[i], 'NZD')]), 'Income limits by household size', ['l', 'r', 'r'])}

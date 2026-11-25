@@ -49,12 +49,11 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
   const withEc = v.ec === '1' && ok(v.a) && ok(v.b);
   const r = etDeadline(ev, withEc ? v.a : undefined, withEc ? v.b : undefined);
   const T = P.work.timeLimit;
-  const rows: Array<[string, string] | [string, string, boolean]> = [
-    ['Basic time limit', `${r.months} months less one day: ${d(r.primary)}`],
-  ];
+  const rows: Array<[string, string] | [string, string, boolean]> = withEc ? [['Deadline without Acas extra time', `${r.months} months less one day: ${d(r.primary)}`]] : [];
   if (withEc && !r.ecValid) rows.push(['Early conciliation', 'Started after the time limit: it does not extend it']);
   if (withEc && r.ecValid) rows.push(['Days paused by conciliation', `${r.paused} days`], ['Rule applied', r.oneMonthRule ? 'One month after the certificate (the later date)' : 'Time limit + paused days']);
-  rows.push(['Last day to file your claim (form ET1)', d(r.final), true]);
+  if (withEc) rows.push(['Last day to file your claim (form ET1)', d(r.final), true]);
+  else rows.push(['Time limit', `${r.months} months less one day`], ['Acas', 'Contacting Acas adds extra days: enter its dates to see the new last day']);
   return (
     <Shell id={id}
       form={<>
@@ -71,7 +70,7 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
         <CanClaim yes={canClaimUnfair(v.sv as Service, ev)} dd={ev} />
         <Head label="Last day to file your claim" value={d(r.final)} />
         <Rows rows={rows} />
-        {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step: tell Acas, the free government conciliation service, before {d(r.primary)}. It takes about ten minutes online, it is required before most claims, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
+        {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step, this week: tell Acas, the free government conciliation service. It takes about ten minutes online, you usually cannot file without it, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
         <p className="mt-2 text-sm text-navy-900">Making a claim to the employment tribunal is free: no fee to file, no fee for the hearing.</p>
         <p className="mt-2 text-sm font-semibold text-navy-900">Do not wait for the last day: a claim one day late is usually refused.</p>
         <a href="/en/employment-tribunal/" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next: what could you win? →</a>
@@ -109,7 +108,9 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
           ['Legal limit', capLabel],
           ['Total', money(r.total, 'GBP'), true],
         ]} />
-        <Note>Tribunals reduce awards for contributory fault, failure to mitigate or an unreasonable refusal of Acas’s Code; they can add up to 25% if the employer ignored it. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: contact Acas (free, about 10 minutes) →</a>
+        <a href="/en/employment-tribunal-claim/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Check your deadline →</a>
+        <Note>The tribunal can pay less if you were partly to blame or did not look for a new job, and up to 25% more if the employer ignored the Acas Code on dismissals. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Unfair dismissal estimate: ${money(r.total, 'GBP')}.`} />
       </>} />
   );

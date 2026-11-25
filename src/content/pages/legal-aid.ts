@@ -5,7 +5,7 @@ export default defineGuide({
   related: ['legal-aid-eligibility', 'legal-aid-family-law', 'no-win-no-fee-solicitors', 'lawyer-fees'],
   sources: ['laaMeans', 'keycard', 'crimeMeans', 'slab15', 'ieLab', 'laoCert', 'lanswIncome', 'nzLaElig', 'nzLaRepay'],
   en: {
-    slug: 'legal-aid', nav: 'Legal aid', card: 'What legal aid covers in each country, who pays, and the money test.',
+    slug: 'legal-aid', nav: 'What legal aid covers', card: 'What legal aid covers in each country, who pays, and the money test.',
     title: 'Legal Aid 2026: Who Gets It in the UK, Ireland, Canada, NZ',
     description: 'Legal aid in England and Wales, Scotland, Ireland, Ontario, New South Wales and New Zealand: what it pays for, the income and savings limits, and repaying it.',
     h1: 'Legal aid: what it covers and who can get it',

@@ -5,7 +5,7 @@ export default defineGuide({
   related: ['divorce-cost', 'legal-aid-eligibility', 'legal-aid', 'solicitor-costs'],
   sources: ['laaMeans', 'keycard', 'ieLab', 'ieLabContrib', 'laoCert', 'lanswIncome', 'nzLaElig', 'nzLaRepay'],
   en: {
-    slug: 'legal-aid-family-law', nav: 'Legal aid for family law', card: 'Family legal aid: abuse evidence, mediation, children cases and the money test.',
+    slug: 'legal-aid-family-law', nav: 'Legal aid for divorce and children', card: 'Family legal aid: abuse evidence, mediation, children cases and the money test.',
     title: 'Legal Aid for Family Law 2026: Abuse, Children and Mediation',
     description: 'Legal aid for family law: when divorce, children and money cases are funded, the domestic abuse evidence rule, free mediation and the income test with children.',
     h1: 'Legal aid for family law',
