@@ -19,3 +19,8 @@
 - Tour 3 (502f96d) : Sarah 8/8/8, Jordan 6/6/8, Brenda 5/5/6 → moyennes 6,3 / 6,3 / 7,3 : non atteint. Corrections (synthèse tour 3) : jargon, exception violences conjugales pour l'aide juridique, boutons d'étape suivante (solicitor d'aide juridique GOV.UK, Citizens Advice), Help with Fees visible, encadré « avant de déposer » + aiguillage licenciement sur l'accueil, comparateur clarifié, menu « Legal aid & family » / « Lost your job ».
 - Seuil (consigne du coordinateur) : chaque note ≥ 7 et chaque moyenne ≥ 7 → `check-test-naif.py <site> --moyenne-min=7`.
 - git local initialisé (aucun remote). Tour 4 = commit noté dans reports/test-naif-2026-11-25-tour4/version.txt.
+
+## Tours 6 et 7 (2026-11-25, nuit)
+- Tour 6 (ec52273) : Claire 8/8/7, Callum 8/7/8, Sandra 6/6/7 → moyennes 7,3 / 7,0 / 7,3 : non atteint (senior à 6). Corrigé : Help with Fees calculé dans l'outil divorce (question Pension Credit), carte d'exemple de l'aide juridique, libellés simples des champs d'aide, question « Are you working? », exemple étiqueté sur l'outil délai, Écosse nommée, « Dismissed on… », bouton Money Claim Online après « écrivez d'abord ».
+- Tour 7 (65ee6f9) : Mark 8/8/7, Jade 7/7/6, Margaret 6/6/7 → 7,0 / 7,0 / 6,7 : non atteint. Corrigé : règle des 30 jours (entreprise contre particulier), jugement sans audience si le défendeur ne répond pas, ligne « moins de 2 ans » toujours visible, « Maximum the law allows », intro et encadré Pension Credit de l'aide juridique, libellés du divorce, légende du comparateur.
+- Défaut de trame : captures.mjs dédoublonne par chemin, impossible de capturer une même page avec paramètres (second cas senior, §15.8).

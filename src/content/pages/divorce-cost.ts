@@ -40,7 +40,7 @@ ${h.repli('Compare divorce court fees in every country covered', h.table(['Where
 <h3>Children</h3>
 <p>Arrangements for children are usually settled outside court. If they cannot be, an application to the family court has its own fee, and in England and Wales you must normally attend a mediation information meeting first.</p>
 <h3>Legal aid</h3>
-<p>Legal aid for divorce itself is rare. In England and Wales it is mostly limited to cases with evidence of domestic abuse or child protection concerns, subject to the means test. Ireland’s Legal Aid Board does cover family law, with a contribution. The ${h.a('legal-aid-family-law', 'family legal aid page')} checks the money test.</p>
+<p>Legal aid for divorce itself is rare. In England and Wales it is mostly limited to cases with evidence of domestic abuse or child protection concerns, subject to the means test. Ireland’s Legal Aid Board does cover family law, with a contribution. The ${h.a('legal-aid-family-law', 'Legal aid for divorce and children page')} checks the money test.</p>
 
 <h2>Keeping the cost down</h2>
 <ul>

@@ -86,12 +86,12 @@ export function QuoteTool({ id, zone = 'uk', fixed = 1200, hours = 0, rate = 0, 
 type Dv = keyof typeof P.divorce;
 export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juris?: string; methodHref?: string }) {
   const D = P.divorce as Record<string, { name: string; cur: Cur; fee: number; consent?: number; contested?: number; hearing?: number; reduced?: number; fee2027?: number; separation?: string }>;
-  const [v, set, touched] = useVals({ j: juris, fin: '0', h: '0', r: '0', pc: '0' });
+  const [v, set, touched] = useVals({ j: juris, fin: '0', law: '0', h: '0', r: '0', pc: '0' });
   const j = (v.j in D ? v.j : juris) as Dv;
   const K = D[j];
   const fin = v.fin === '1' && K.consent ? K.consent : v.fin === '2' && K.contested ? K.contested : 0;
   const court = K.fee + (K.hearing ?? 0) + fin;
-  const lawyer = n(v.h) * n(v.r);
+  const lawyer = v.law === '1' ? n(v.h) * n(v.r) : 0;
   // Pension Credit (Guarantee Credit) est un avantage ouvrant droit à Help with Fees (EX160) : remise totale si l'épargne passe le test.
   const hwf = j === 'ew' && v.pc === '1';
   const total = (hwf ? 0 : court) + lawyer;
@@ -108,14 +108,15 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
         <SelectField id={`${id}-j`} label="Where you divorce" value={j} onChange={(x) => set('j', x)} options={Object.keys(D).map((x) => ({ value: x, label: D[x].name }))} />
         {finOpts.length > 1 && <SelectField id={`${id}-fin`} label="Is there a house, savings or a pension to share?" value={v.fin} onChange={(x) => set('fin', x)} options={finOpts} help="Your State Pension is not shared; a work or private pension can be." />}
         {j === 'ew' && <Toggle id={`${id}-pc`} label="Do you get Pension Credit (Guarantee Credit)?" value={v.pc} onChange={(x) => set('pc', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} help="With it, and little savings, Help with Fees (a free government scheme: a short form on GOV.UK) usually removes the court fee." />}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <NumberField id={`${id}-h`} label="Lawyer hours (0 if you do it yourself)" value={n(v.h)} onChange={(x) => set('h', String(x))} unit="h" max={10000} decimals={1} />
+        <Toggle id={`${id}-law`} label="Who does the paperwork?" value={v.law} onChange={(x) => set('law', x)} options={[{ value: '0', label: 'Myself' }, { value: '1', label: 'A solicitor' }]} help="Most people apply online themselves." />
+        {v.law === '1' && <div className="grid gap-4 sm:grid-cols-2">
+          <NumberField id={`${id}-h`} label="Solicitor hours" value={n(v.h)} onChange={(x) => set('h', String(x))} unit="h" max={10000} decimals={1} />
           <NumberField id={`${id}-r`} label="Lawyer’s hourly rate" help={<>Not sure? A simple agreed divorce is often a fixed fee; see <a href="/en/solicitor-costs/" className="underline">typical solicitor rates</a>.</>} value={n(v.r)} onChange={(x) => set('r', String(x))} unit={SYMBOL[K.cur]} max={100000} />
-        </div>
+        </div>}
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a divorce in ${D[juris]?.name ?? ''} without a lawyer`} />
-        <Head label={hwf ? 'What you would pay, with Help with Fees' : (lawyer ? 'Court fees, plus your lawyer' : 'Court fee to divorce')} value={money(total, K.cur)} sub={hwf ? `Apply for Help with Fees before you pay; without it: ${money(court, K.cur)}` : K.name} />
+        <Head label={hwf ? 'What you would pay, with Help with Fees' : (lawyer ? 'Court fees, plus your lawyer' : 'Court fee to divorce')} value={money(total, K.cur)} sub={hwf ? `Apply for Help with Fees before you pay; without it: ${money(court, K.cur)}` : (j === 'ew' ? 'Could be £0 with Pension Credit or a low income (Help with Fees)' : K.name)} />
         {j === 'ew' && !hwf && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and little savings? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
         <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>

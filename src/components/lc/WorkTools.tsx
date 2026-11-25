@@ -38,7 +38,7 @@ function CanClaim({ yes, dd }: { yes: boolean; dd: string }) {
   const W = P.work.awards;
   const need = dur(qualifyingYears(dd));
   return yes
-    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide; not told why? Acas can tell you if you have a case.<br /><strong>Less than {need}?</strong> You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. Choose your length of service above.</p>
+    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide: an employer can only dismiss fairly for conduct, capability, redundancy, a legal bar or another substantial reason, after a fair process (warning, meeting, appeal). A false reason or no fair process may be unfair; Acas can tell you if you have a case.<br /><strong>Less than {need}?</strong> You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. Choose your length of service above.</p>
     : <p data-verdict className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Can you claim? Not for ordinary unfair dismissal.</strong> For a dismissal on {d(dd)} you need {need} with the employer{dd < W.qualifyingNewFrom ? ` (${dur(W.qualifyingYearsNew)} only for dismissals from ${d(W.qualifyingNewFrom)}, as announced)` : ''}. You can still claim with no minimum service if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay.</p>;
 }
 
@@ -57,7 +57,7 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
   return (
     <Shell id={id}
       form={<>
-        <DateField id={`${id}-ev`} label="Date of dismissal, or of the act you complain about" value={v.ev} onChange={(x) => set('ev', x)} help={`Usually your last day of employment. From ${d(T.sixMonthsFrom)} most claims have ${T.monthsNew} months less one day; before, ${T.monthsOld} months.`} />
+        <DateField id={`${id}-ev`} label="Date of dismissal, or of the act you complain about" value={v.ev} onChange={(x) => set('ev', x)} help={`Usually your last day of employment. From ${d(T.sixMonthsFrom)} unfair dismissal, discrimination and unpaid wages claims have ${T.monthsNew} months less one day; before, ${T.monthsOld} months.`} />
         <SelectField id={`${id}-sv`} label="How long did you work for this employer?" value={v.sv} onChange={(x) => set("sv", x)} options={SERVICE()} />
         <Toggle id={`${id}-ec`} label="Have you contacted Acas (the free service you must contact before a claim)?" value={v.ec} onChange={(x) => set('ec', x)} options={[{ value: '0', label: 'Not yet' }, { value: '1', label: 'Yes' }]} />
         {v.ec === '1' && <div className="grid gap-4 sm:grid-cols-2">
@@ -84,9 +84,10 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
 
 export function AwardTool({ id, methodHref }: { id: string; methodHref?: string }) {
   const W = P.work.awards;
-  const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', loss: '15000', dd: addDays(__BUILD_DAY__, -30) });
+  const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', wo: '23', np: '0', dd: addDays(__BUILD_DAY__, -30) });
   const dd = ok(v.dd) ? v.dd : __BUILD_DAY__;
-  const r = unfairAward(n(v.age), n(v.yrs), n(v.wk), n(v.loss), dd);
+  const loss = Math.max(0, n(v.wk) - n(v.np)) * n(v.wo); // pertes = semaines sans emploi × (ancienne paie − nouvelle paie)
+  const r = unfairAward(n(v.age), n(v.yrs), n(v.wk), loss, dd);
   const capLabel = { statutory: `Cut to the ${money(W.compCap, 'GBP')} statutory cap`, pay52: `Cut to 52 weeks’ gross pay (${money(52 * n(v.wk), 'GBP')})`, none: 'You are under it', uncapped: 'No cap for dismissals from 1 January 2027 (as announced)' }[r.capApplied];
   return (
     <Shell id={id}
@@ -95,8 +96,9 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
           <NumberField id={`${id}-age`} label="Your age at dismissal" value={n(v.age)} onChange={(x) => set('age', String(x))} unit="years" max={100} />
           <NumberField id={`${id}-yrs`} label="Complete years with this employer" value={n(v.yrs)} onChange={(x) => set('yrs', String(x))} unit="years" max={60} help={`Only the last ${W.maxYears} count.`} />
         </div>
-        <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Before tax. Hours vary? Use your average over the last 12 weeks. Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
-        <NumberField id={`${id}-loss`} label="Earnings and benefits lost so far and expected" value={n(v.loss)} onChange={(x) => set('loss', String(x))} unit="£" max={10_000_000} help="Your weekly pay × the weeks you expect to be out of work, minus any new pay. Tribunals expect you to look for work." />
+        <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Before tax. Paid monthly? Multiply by 12, divide by 52. Hours vary? Use your average over the last 12 weeks. Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
+        <NumberField id={`${id}-wo`} label="Weeks out of work, so far and expected" value={n(v.wo)} onChange={(x) => set('wo', String(x))} unit="weeks" max={520} help="We multiply your pay by these weeks for you. Tribunals expect you to look for work." />
+          <NumberField id={`${id}-np`} label="New weekly pay, if you have found work" value={n(v.np)} onChange={(x) => set('np', String(x))} unit="£" max={100000} />
         <DateField id={`${id}-dd`} label="Date of dismissal" value={v.dd} onChange={(x) => set('dd', x)} />
       </>}
       result={<>
@@ -111,7 +113,7 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
         ]} />
         <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: contact Acas (free, about 10 minutes) →</a>
         <a href="/en/employment-tribunal-claim/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">Check your deadline →</a>
-        <Note>The tribunal can pay less if you were partly to blame or did not look for a new job, and up to 25% more if the employer skipped the fair steps in the Acas Code (warning, meeting, right to appeal). Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Note>The tribunal can pay less if you were partly to blame or did not look for a new job, and up to 25% more if the employer skipped the fair steps in the Acas Code (warning, meeting, right to appeal). Basic award: 1½ weeks’ pay per year of service from age 41, 1 week from 22 to 40, ½ week under 22. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`Unfair dismissal estimate: ${money(r.total, 'GBP')}.`} />
       </>} />
   );
