@@ -68,7 +68,7 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a dismissal 30 days ago, after ${SERVICE()[2].label.toLowerCase()} in the job`} />
         <CanClaim yes={canClaimUnfair(v.sv as Service, ev)} dd={ev} />
-        <Head label="Last day to file your claim" value={d(r.final)} />
+        <Head label={Object.keys(touched).length ? 'Last day to file your claim' : `Example (dismissed ${d(ev)}): last day to file`} value={d(r.final)} />
         <Rows rows={rows} />
         {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step, this week: tell Acas, the free government conciliation service. It takes about ten minutes online, you usually cannot file without it, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
         <p className="mt-2 text-sm text-navy-900">Making a claim to the employment tribunal is free: no fee to file, no fee for the hearing.</p>
@@ -84,7 +84,7 @@ export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: b
 
 export function AwardTool({ id, methodHref }: { id: string; methodHref?: string }) {
   const W = P.work.awards;
-  const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', loss: '15000', dd: __BUILD_DAY__ });
+  const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', loss: '15000', dd: addDays(__BUILD_DAY__, -30) });
   const dd = ok(v.dd) ? v.dd : __BUILD_DAY__;
   const r = unfairAward(n(v.age), n(v.yrs), n(v.wk), n(v.loss), dd);
   const capLabel = { statutory: `Cut to the ${money(W.compCap, 'GBP')} statutory cap`, pay52: `Cut to 52 weeks’ gross pay (${money(52 * n(v.wk), 'GBP')})`, none: 'Not reached', uncapped: 'No cap for dismissals from 1 January 2027 (as announced)' }[r.capApplied];

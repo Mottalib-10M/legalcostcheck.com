@@ -9,7 +9,7 @@ export default defineGuide({
     title: 'Employment Tribunal Claim 2026: ET1 Deadline, 6-Month Rule',
     description: 'Make an employment tribunal claim on time: the six-month limit since October 2026, how Acas early conciliation extends it, the ET1 form and what comes after.',
     h1: 'Employment tribunal claim: your last day to file',
-    intro: 'Lost your job? Enter the date you were dismissed and how long you worked there: you see whether you can claim and the last day to send your claim form (the ET1) to the employment tribunal, which is free.',
+    intro: 'Lost your job? Enter the date you were dismissed and how long you worked there: you see whether you can claim and the last day to send your claim form (the ET1) to the employment tribunal, which is free. Works for England, Wales and Scotland.',
     resume: (h) => {
       const T = h.P.work.timeLimit;
       const ex = h.M.etDeadline(T.sixMonthsFrom);
@@ -24,7 +24,7 @@ export default defineGuide({
     ],
     body: (h) => {
       const T = h.P.work.timeLimit;
-      const ex = ['2026-09-30', '2026-10-01', '2026-12-15'].map((d) => { const r = h.M.etDeadline(d); return [h.date(d), `${r.months} months less one day`, h.date(r.primary)]; });
+      const ex = ['2026-09-30', '2026-10-01', '2026-12-15'].map((d) => { const r = h.M.etDeadline(d); return [`Dismissed on ${h.date(d)}`, `${r.months} months less one day`, h.date(r.primary)]; });
       return `
 <h2>The time limit, before and after October 2026</h2>
 ${h.table(['If dismissed on', 'Time limit', 'Basic deadline (Acas adds time on top)'], ex, 'Standard time limit, England, Wales and Scotland', ['l', 'l', 'r'])}
