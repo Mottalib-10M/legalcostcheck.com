@@ -34,11 +34,11 @@ const dur = (y: number) => (y < 1 ? `${Math.round(y * 12)} months` : `${y} years
 const SERVICE = () => { const W = P.work.awards; const a = dur(W.qualifyingYearsNew), b = dur(W.qualifyingYears); return [{ value: 'short', label: `Under ${a}` }, { value: 'mid', label: `${a} to ${b}` }, { value: 'long', label: `${b} or more` }]; };
 
 /** Réponse à « puis-je agir ? » avant tout chiffre (testeurs naïfs, tour 2). */
-function CanClaim({ yes, dd }: { yes: boolean; dd: string }) {
+function CanClaim({ yes, dd, field = 'Choose your length of service above' }: { yes: boolean; dd: string; field?: string }) {
   const W = P.work.awards;
   const need = dur(qualifyingYears(dd));
   return yes
-    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide: an employer can only dismiss fairly for conduct, capability, redundancy, a legal bar or another substantial reason, after a fair process (warning, meeting, appeal). A false reason or no fair process may be unfair; Acas can tell you if you have a case.<br /><strong>Less than {need}?</strong> You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. Choose your length of service above.</p>
+    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it. Whether the dismissal was unfair is for the tribunal to decide: an employer can only dismiss fairly for conduct, capability, redundancy, a legal bar or another substantial reason, after a fair process (warning, meeting, appeal). A false reason or no fair process may be unfair; Acas can tell you if you have a case.<br /><strong>Less than {need}?</strong> You can still claim, with no minimum service, if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay. {field}.</p>
     : <p data-verdict className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Can you claim? Not for ordinary unfair dismissal.</strong> For a dismissal on {d(dd)} you need {need} with the employer{dd < W.qualifyingNewFrom ? ` (${dur(W.qualifyingYearsNew)} only for dismissals from ${d(W.qualifyingNewFrom)}, as announced)` : ''}. You can still claim with no minimum service if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay.</p>;
 }
 
@@ -103,7 +103,7 @@ export function AwardTool({ id, methodHref }: { id: string; methodHref?: string 
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose="Example for a 45-year-old with 6 years’ service on £650 a week" />
-        <CanClaim yes={r.qualifies} dd={dd} />
+        <CanClaim yes={r.qualifies} dd={dd} field="Enter your years with this employer above" />
         <Head label={Object.keys(touched).length ? 'Possible award, before any reduction' : `Example (age ${v.age}, ${v.yrs} years, ${money(n(v.wk), 'GBP')} a week): possible award`} value={money(r.total, 'GBP')} />
         <Rows rows={[
           ['Basic award (for your years of service)', `${money(r.basic, 'GBP')} (${r.weeksBasic} weeks × ${money(r.weekUsed, 'GBP')})`],

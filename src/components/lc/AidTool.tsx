@@ -34,7 +34,7 @@ interface Props { id: string; country?: Ctry; family?: boolean; methodHref?: str
 
 export default function AidTool({ id, country = 'ew', family = false, methodHref }: Props) {
   const d = DEF[country];
-  const [v, set, touched] = useVals({ c: country, couple: '0', kids: family ? '1' : '0', gross: String(d.gross), tax: String(d.tax), housing: String(d.housing), care: '0', cap: String(d.capital), pass: '0', emp: '1' });
+  const [v, set, touched] = useVals({ c: country, couple: '0', kids: family ? '1' : '0', gross: String(d.gross), tax: String(d.tax), housing: String(d.housing), care: '0', cap: String(d.capital), pass: '0', emp: '1', dv: '0' });
   const c = (v.c in C ? v.c : country) as Ctry;
   const K = C[c];
   const i: AidInput = { couple: v.couple === '1', children: Math.min(12, Math.floor(n(v.kids))), gross: n(v.gross), tax: n(v.tax), housing: n(v.housing), childcare: n(v.care), capital: n(v.cap), passported: v.pass === '1', employed: v.emp === '1' };
@@ -46,6 +46,7 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
   };
   const ew = c === 'ew', ie = c === 'ie';
   const usesNet = ew || ie;
+  const dvx = ew && v.dv === '1'; // divorce sans violences : l'aide juridique ne couvre pas, on oriente vers Help with Fees
 
   const verdict = {
     passported: 'Passes the money test',
@@ -66,10 +67,10 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
     nswTest: 'Under the Legal Aid NSW income limit; the assets test is checked separately.',
   };
   const rows: Array<[string, string] | [string, string, boolean]> = [];
-  if (ew && !i.passported) rows.push(['Your income before tax', `${m(i.gross)} ${K.per}`], ['Limit for income before tax', `${m(r.grossLimit)} ${K.per}`]);
+  if (ew && !i.passported) rows.push(['Income before tax', `${m(i.gross)} ${K.per} ${i.gross > r.grossLimit ? '(over ✗)' : '(under ✓)'}`], ['Limit for income before tax', `${m(r.grossLimit)} ${K.per}`]);
   if (ew && !i.passported && r.housingCounted !== undefined && r.housingCounted < i.housing) rows.push(['Rent counted (the most allowed when you live alone)', m(r.housingCounted)]);
   if (ew && !i.passported && i.employed) rows.push(['Allowance for working, taken off', m(P.legalAid.ew.employmentAllowance)]);
-  if (usesNet) rows.push(['Your money left after rent, tax and essentials', `${m(r.disposable)} ${K.per}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
+  if (usesNet) rows.push(['Money left after rent, tax and essentials', `${m(r.disposable)} ${K.per} ${r.disposable > r.disposableLimit ? '(over ✗)' : '(under ✓)'}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
   else rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
   if (r.capitalLimit) rows.push(['Savings limit', m(r.capitalLimit)]);
   if (r.contribution && ew) rows.push(['Part you would pay each month (contribution)', m(r.contribution), true]);
@@ -80,6 +81,8 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
       form={<>
         <SelectField id={`${id}-c`} label="Where your case is" value={c} onChange={changeCountry} options={(Object.keys(C) as Ctry[]).map((x) => ({ value: x, label: `${C[x].name} (${C[x].body})` }))} />
         {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, legal aid rarely pays for a divorce, a debt, a money claim or a work dispute. <strong>But if your husband, wife or partner has abused you</strong> (hit, threatened, or controlled your money), or a child is at risk, you may get it, divorce included. It also covers losing your home and crime. If that is you, fill this in to check the money test. <a href="/en/legal-aid-family-law/" className="font-semibold underline">Legal aid for divorce and children →</a><br /><strong>No abuse?</strong> Legal aid will almost never pay for a divorce. What can help you is Help with Fees, which can cut the court fee to little or nothing on a low income or Pension Credit (a short free form on GOV.UK): <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="font-semibold underline">check Help with Fees →</a><br /><strong>On Pension Credit (Guarantee Credit) or Universal Credit?</strong> The income part of the test is skipped: only your savings are checked.</p>}
+        {ew && <Toggle id={`${id}-dv`} label="Is this for a divorce, with no abuse?" value={v.dv} onChange={(x) => set('dv', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />}
+        {!dvx && <>
         <p className="text-sm font-semibold text-navy-900">What you type stays on your phone. Nothing is saved or sent.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Toggle id={`${id}-couple`} label="Do you live with a partner? (Answer No if it is the person you are divorcing or in dispute with)" value={v.couple} onChange={(x) => set('couple', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />
@@ -99,10 +102,15 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
         </>}
         {c !== 'nz' && <NumberField id={`${id}-cap`} label="Savings and other things of value (not your home)" value={n(v.cap)} onChange={(x) => set('cap', String(x))} unit={SYMBOL[K.cur]} max={100_000_000}
           help={ew ? 'Savings, shares, a second property. Your own home usually does not count, nor what the case is about.' : 'Not your family home.'} />}
+        </>}
       </>}
-      result={<>
+      result={dvx ? <>
+        <Head label="Divorce with no abuse" value="Legal aid: very unlikely" sub="But the £628 court fee can drop to £0 with Help with Fees (Pension Credit or a low income)." rappel="Help with Fees instead" />
+        <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: check Help with Fees (GOV.UK) →</a>
+        <a href="/en/divorce-cost/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">See the full cost of a divorce →</a>
+      </> : <>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
-        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example person, not you'} value={Object.keys(touched).length ? verdict : 'Your answer will show here'} sub={Object.keys(touched).length ? undefined : `Example person: ${verdict.toLowerCase()}. Fill in your own figures above.`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Fill in your figures'} />
+        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example person, not you'} value={Object.keys(touched).length ? verdict : `Example: ${verdict.toLowerCase()}`} sub={Object.keys(touched).length ? undefined : 'Fill in your own figures above to see your answer.'} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Not your answer yet'} />
         <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
         <Rows rows={rows} />
         {ew && Object.keys(touched).length > 0 && r.verdict !== 'no' ? <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>
