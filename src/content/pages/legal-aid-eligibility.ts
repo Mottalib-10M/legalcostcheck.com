@@ -27,9 +27,9 @@ export default defineGuide({
       return `
 <h2>Legal aid eligibility in England and Wales, step by step</h2>
 <ol>
-<li><strong>On certain benefits?</strong> If you get Universal Credit, Pension Guarantee Credit or another “passporting” benefit, the income check is skipped: only your savings are checked.</li>
+<li><strong>On certain benefits?</strong> If you get Universal Credit, Pension Guarantee Credit or another benefit that lets you skip the income check (a “passporting” benefit), the income check is skipped: only your savings are checked.</li>
 <li><strong>Gross income.</strong> Add all household income before tax. If it is above ${h.m(L.grossMonthly, 'GBP')} a month (more with five or more children), you are not eligible.</li>
-<li><strong>Disposable income.</strong> Deduct income tax and National Insurance, rent or mortgage (capped at ${h.m(L.housingCapSingle, 'GBP')} if you live alone with no dependants), childcare you pay so that you can work, maintenance you pay, ${h.m(L.employmentAllowance, 'GBP')} if you work, ${h.m(L.partnerAllowance, 'GBP')} for a partner and ${h.m(L.childAllowance, 'GBP')} per dependent child.</li>
+<li><strong>Money left after essentials (disposable income).</strong> Deduct income tax and National Insurance, rent or mortgage (capped at ${h.m(L.housingCapSingle, 'GBP')} if you live alone with no dependants), childcare you pay so that you can work, maintenance you pay, ${h.m(L.employmentAllowance, 'GBP')} if you work, ${h.m(L.partnerAllowance, 'GBP')} for a partner and ${h.m(L.childAllowance, 'GBP')} per dependent child.</li>
 <li><strong>Compare.</strong> Up to the first contribution band: no contribution. Up to ${h.m(L.disposableMonthly, 'GBP')}: eligible with a contribution. Above: not eligible.</li>
 <li><strong>Capital.</strong> Up to ${h.m(L.capital, 'GBP')} for most civil cases (${h.m(L.capitalImmigration, 'GBP')} for some immigration matters).</li>
 </ol>
