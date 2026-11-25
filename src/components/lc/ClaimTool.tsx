@@ -48,7 +48,7 @@ export default function ClaimTool({ id, country, juris, amount = EXAMPLE_CLAIM, 
         result={<>
           <MentionExemple lang="en" touched={touched} suppose={`Example for a claim of ${amount.toLocaleString('en-GB')}`} />
           <Head label="Courts and tribunals that take a claim this size" value={`${eligibles.length} of ${rows.length}`} sub="Each one’s fees are in the table above." />
-          <Note>A “—” in the table means the amount is above that court’s small-claims limit: the claim would go to a higher court with its own fees.{methodHref && <> <a href={methodHref} className="underline">How we read the fees</a>.</>}</Note>
+          <Note>“Over the limit” in the table means the amount is above that court’s small-claims limit: the claim would go to a higher court with its own fees.{methodHref && <> <a href={methodHref} className="underline">How we read the fees</a>.</>}</Note>
         </>} />
     );
   }
@@ -68,18 +68,19 @@ export default function ClaimTool({ id, country, juris, amount = EXAMPLE_CLAIM, 
         <SelectField id={`${id}-j`} label={country ? 'Where the claim is filed' : 'Country and court'} value={j} onChange={(x) => set('j', x)} options={options}
           help={J.forum} />
         <NumberField id={`${id}-amt`} label="Amount you are claiming" value={amt} onChange={(x) => set('amt', String(x))} unit={SYMBOL[J.cur]} max={5_000_000}
-          help="The sum you ask for, including any interest you add. The fee depends on this amount." />
+          help="What they owe you. You can add interest, but you don’t have to. The fee depends on this amount." />
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a claim of ${money(amount, J.cur)}`} />
         {blocked
           ? <Head label={`Above the ${J.short} limit`} value={`Limit ${money(J.limit ?? 0, J.cur)}`} sub="Above this amount the claim leaves the small-claims forum. You can usually give up the excess to stay in it." />
-          : <Head label="Court fees, at most" value={moneyExact(c.total, J.cur)} sub={c.hearing !== null ? `${moneyExact(c.cheapest, J.cur)} now, the rest only if it goes to a hearing` : J.short} />}
+          : <Head label={`Court fees for a ${money(amt, J.cur)} claim, at most`} value={moneyExact(c.total, J.cur)} sub={c.hearing !== null ? `${moneyExact(c.cheapest, J.cur)} now, the rest only if it goes to a hearing` : J.short} />}
         {!blocked && <Rows rows={lines} />}
+        {!blocked && <p className="mt-2 text-sm font-semibold text-navy-900">Win, and the court usually orders them to pay these fees back.{j === 'ew' ? ' If they ignore your claim, you can ask for judgment without a hearing and pay no hearing fee.' : ''}</p>}
         {c.overLimit && J.overOk && <Note><strong>Above the {money(J.limit ?? 0, J.cur)} small-claims limit:</strong> the claim is allocated to a higher track, with the hearing fee shown and costs that can be ordered against the loser.</Note>}
         <a href={J.start ?? P.sources[J.sources[0] as keyof typeof P.sources].url} target="_blank" rel="nofollow noopener" data-etape-suivante className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">{J.startLabel ?? `Next step: how to file with ${J.short} (official site)`} →</a>
         {J.note && <Note>{J.note}</Note>}
-        <Note>Fees in force today, read on the official schedule. If you win, the other side is usually ordered to repay them. Low income? Ask the court about a fee waiver before paying{J.country === 'UK' && j === 'ew' ? <> (in England and Wales: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">Help with Fees, on GOV.UK</a>)</> : null}.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Note>Fees in force today, read on the official schedule. Low income? Ask the court about a fee waiver before paying{J.country === 'UK' && j === 'ew' ? <> (in England and Wales: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">Help with Fees, on GOV.UK</a>)</> : null}.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={texte} />
       </>} />
   );

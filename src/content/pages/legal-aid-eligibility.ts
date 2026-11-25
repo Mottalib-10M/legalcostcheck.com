@@ -9,7 +9,7 @@ export default defineGuide({
     title: 'Legal Aid Eligibility 2026: Income and Savings Limits Check',
     description: 'Check legal aid eligibility: gross and disposable income limits, allowances for a partner and children, the savings limit and the monthly contribution you pay.',
     h1: 'Legal aid eligibility: the income and savings test',
-    intro: 'Check your legal aid eligibility. Enter your household, income, tax, housing and savings: you see your disposable income, the limits it is compared with and any contribution.',
+    intro: 'Check your legal aid eligibility in a few questions about your money. You see whether you are under the limits, and whether you would pay part of the cost.',
     resume: (h) => {
       const L = h.P.legalAid.ew;
       const r = h.M.aidEW({ couple: false, children: 0, gross: 1900, tax: 160, housing: 700, childcare: 0, capital: 2000, passported: false, employed: true });

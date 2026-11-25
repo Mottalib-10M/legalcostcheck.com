@@ -107,7 +107,7 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
       form={<>
         <SelectField id={`${id}-j`} label="Where you divorce" value={j} onChange={(x) => set('j', x)} options={Object.keys(D).map((x) => ({ value: x, label: D[x].name }))} />
         {finOpts.length > 1 && <SelectField id={`${id}-fin`} label="Is there a house, savings or a pension to share?" value={v.fin} onChange={(x) => set('fin', x)} options={finOpts} help="Your State Pension is not shared; a work or private pension can be." />}
-        {j === 'ew' && <Toggle id={`${id}-pc`} label="Do you get Pension Credit (Guarantee Credit)?" value={v.pc} onChange={(x) => set('pc', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} help="With it, and little savings, Help with Fees usually removes the court fee." />}
+        {j === 'ew' && <Toggle id={`${id}-pc`} label="Do you get Pension Credit (Guarantee Credit)?" value={v.pc} onChange={(x) => set('pc', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} help="With it, and little savings, Help with Fees (a free government scheme: a short form on GOV.UK) usually removes the court fee." />}
         <div className="grid gap-4 sm:grid-cols-2">
           <NumberField id={`${id}-h`} label="Lawyer hours (0 if you do it yourself)" value={n(v.h)} onChange={(x) => set('h', String(x))} unit="h" max={10000} decimals={1} />
           <NumberField id={`${id}-r`} label="Lawyer’s hourly rate" help={<>Not sure? A simple agreed divorce is often a fixed fee; see <a href="/en/solicitor-costs/" className="underline">typical solicitor rates</a>.</>} value={n(v.r)} onChange={(x) => set('r', String(x))} unit={SYMBOL[K.cur]} max={100000} />
@@ -115,11 +115,11 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a divorce in ${D[juris]?.name ?? ''} without a lawyer`} />
-        <Head label={hwf ? 'What you would pay, with Help with Fees' : 'Court fees, plus any lawyer'} value={money(total, K.cur)} sub={hwf ? `Apply for Help with Fees before you pay; without it: ${money(court, K.cur)}` : K.name} />
+        <Head label={hwf ? 'What you would pay, with Help with Fees' : (lawyer ? 'Court fees, plus your lawyer' : 'Court fee to divorce')} value={money(total, K.cur)} sub={hwf ? `Apply for Help with Fees before you pay; without it: ${money(court, K.cur)}` : K.name} />
         {j === 'ew' && !hwf && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and little savings? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
         <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>
-        {!fin && (K.consent || K.contested) ? <p className="mt-2 text-sm text-navy-900">Need to split a house, savings or a work pension? Add {K.consent ? money(K.consent, K.cur) : ''}{K.consent && K.contested ? ' if you both agree, ' : ''}{K.contested ? `${money(K.contested, K.cur)} if not` : ''}, plus any solicitor.</p> : null}
+        {!fin && (K.consent || K.contested) ? <p className="mt-2 text-sm text-navy-900">Only if the court must split a house, savings or a work pension: add {K.consent ? money(K.consent, K.cur) : ''}{K.consent && K.contested ? ' if you both agree, ' : ''}{K.contested ? `${money(K.contested, K.cur)} if not` : ''}, plus any solicitor. Nothing to share? Nothing more to pay.</p> : null}
         {K.reduced && <Note>Reduced fee of {money(K.reduced, K.cur)} if you hold a concession card or show financial hardship (both spouses, for a joint application).</Note>}
         {K.fee2027 && <Note>From 1 April 2027 this fee becomes {money(K.fee2027, K.cur)}.</Note>}
         {K.separation && <Note>Separation required first: {K.separation}.</Note>}
