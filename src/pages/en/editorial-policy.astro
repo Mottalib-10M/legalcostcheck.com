@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="How Legal Cost Check reads court fee orders and legal aid rules, who answers for each figure, when they are reread, how 2027 changes are dated and how errors are corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A fee shown too low makes someone short at the counter; a legal aid threshold shown too high sends someone to an application they will lose. These are the rules we hold ourselves to.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, threshold and cap shown here. Any figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only</h2>
+    <p>Fees come from fee orders and court service schedules; thresholds from the legal aid body’s own keycard or guidance; caps from the statute or regulation itself. Law-firm articles, forums and search-engine snippets are never a source. When an official page could not be read, the figure is left out rather than guessed.</p>
+    <h2>Dates in force</h2><p>Fees in these countries change on set dates (April in the UK, 1 July in Australia and New Zealand, set dates in Canada). A change already published, such as a 2027 fee, is shown with its start date next to today’s figure, never instead of it.</p>
+    <h2>Rereading</h2><p>Every schedule is reread at least twice a year and after each announced change; the date read is shown under each source.</p>
+    <h2>Correcting errors</h2>
+    <ol><li>We check the report against the official source.</li><li>We fix the single parameter file the whole site reads, and add a test.</li><li>The pages show the new date.</li></ol>
+    <h2>Independence</h2><p>No link with any law firm, claims company, litigation funder or insurer. No paid placement. Any such link would be stated on every page concerned.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,108 @@
+/**
+ * Premier test de ressources de l'aide juridictionnelle civile : Angleterre et pays de Galles (mensuel), Irlande,
+ * Nouvelle-Zélande, Ontario, Nouvelle-Galles du Sud (annuel ou hebdomadaire selon l'organisme). Moteur : legalaid.ts.
+ * Le verdict reste prudent : le fond du dossier (merits) et le champ d'application ne sont jamais testés ici.
+ */
+import NumberField from '../ui/NumberField';
+import SelectField from '../ui/SelectField';
+import Toggle from '../ui/Toggle';
+import MentionExemple from '../calc/MentionExemple';
+import { Shell, Head, Rows, Note } from '../calc/kit';
+import Actions from './Actions';
+import { useVals, n } from './state';
+import { aidEW, aidIE, aidNZ, aidON, aidNSW, type AidInput, type AidResult } from '../../lib/engine/legalaid';
+import { P } from '../../lib/engine/params';
+import { money, moneyExact, SYMBOL, type Cur } from '../../lib/money';
+
+type Ctry = 'ew' | 'ie' | 'nz' | 'on' | 'nsw';
+const C: Record<Ctry, { name: string; cur: Cur; per: string; body: string }> = {
+  ew: { name: 'England and Wales', cur: 'GBP', per: 'a month', body: 'Legal Aid Agency' },
+  ie: { name: 'Ireland', cur: 'EUR', per: 'a year', body: 'Legal Aid Board' },
+  on: { name: 'Ontario', cur: 'CAD', per: 'a year', body: 'Legal Aid Ontario' },
+  nsw: { name: 'New South Wales', cur: 'AUD', per: 'a week', body: 'Legal Aid NSW' },
+  nz: { name: 'New Zealand', cur: 'NZD', per: 'a year', body: 'Ministry of Justice' },
+};
+const DEF: Record<Ctry, { gross: number; tax: number; housing: number; capital: number }> = {
+  ew: { gross: 1900, tax: 160, housing: 700, capital: 2000 },
+  ie: { gross: 30000, tax: 3500, housing: 9600, capital: 5000 },
+  on: { gross: 24000, tax: 0, housing: 0, capital: 3000 },
+  nsw: { gross: 600, tax: 0, housing: 0, capital: 5000 },
+  nz: { gross: 40000, tax: 0, housing: 0, capital: 0 },
+};
+
+interface Props { id: string; country?: Ctry; family?: boolean; methodHref?: string }
+
+export default function AidTool({ id, country = 'ew', family = false, methodHref }: Props) {
+  const d = DEF[country];
+  const [v, set, touched] = useVals({ c: country, couple: '0', kids: family ? '1' : '0', gross: String(d.gross), tax: String(d.tax), housing: String(d.housing), care: '0', cap: String(d.capital), pass: '0', emp: '1' });
+  const c = (v.c in C ? v.c : country) as Ctry;
+  const K = C[c];
+  const i: AidInput = { couple: v.couple === '1', children: Math.min(12, Math.floor(n(v.kids))), gross: n(v.gross), tax: n(v.tax), housing: n(v.housing), childcare: n(v.care), capital: n(v.cap), passported: v.pass === '1', employed: v.emp === '1' };
+  const r: AidResult = c === 'ew' ? aidEW(i) : c === 'ie' ? aidIE(i) : c === 'nz' ? aidNZ(i) : c === 'on' ? aidON(i) : aidNSW(i);
+  const m = (x: number) => moneyExact(Math.round(x * 100) / 100, K.cur);
+  const changeCountry = (x: string) => {
+    const dd = DEF[x as Ctry];
+    set('c', x); set('gross', String(dd.gross)); set('tax', String(dd.tax)); set('housing', String(dd.housing)); set('cap', String(dd.capital));
+  };
+  const ew = c === 'ew', ie = c === 'ie';
+  const usesNet = ew || ie;
+
+  const verdict = {
+    passported: 'Passes the money test',
+    free: c === 'nz' ? 'Under the income limit' : 'Likely to qualify, no contribution',
+    contribution: ie ? 'Likely to qualify, with a contribution' : 'Likely to qualify, with a monthly contribution',
+    no: 'Over the limit',
+  }[r.verdict];
+  const reason: Record<string, string> = {
+    gross: `Gross income is above the ${m(r.grossLimit)} limit ${K.per}.`,
+    disposable: `Money left after essentials, ${m(r.disposable)}, is above the ${m(r.disposableLimit)} limit ${K.per}.`,
+    capital: `Savings and assets ${m(i.capital)} are above the ${m(r.capitalLimit)} limit.`,
+    passported: 'Your benefit qualifies you automatically on income; only savings are checked.',
+    under: 'Disposable income is under the level where a contribution starts.',
+    band: `Contribution of ${m(r.contribution)} a month for as long as the case lasts.`,
+    minimum: `The Board’s minimum contribution is ${m(P.legalAid.ie.minAid)} for representation (${m(P.legalAid.ie.minAdvice)} for advice only); it rises with income above that.`,
+    loan: 'Civil and family legal aid in New Zealand is a loan: you may have to repay some or all of it.',
+    onTable: 'Under the Legal Aid Ontario income limit for your family size.',
+    nswTest: 'Under the Legal Aid NSW income limit; the assets test is checked separately.',
+  };
+  const rows: Array<[string, string] | [string, string, boolean]> = [];
+  if (ew && !i.passported) rows.push(['Gross income limit', `${m(r.grossLimit)} ${K.per}`]);
+  if (usesNet) rows.push(['Money left after essentials (disposable income)', `${m(r.disposable)} ${K.per}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
+  else rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
+  if (r.capitalLimit) rows.push(['Savings limit', m(r.capitalLimit)]);
+  if (r.contribution && ew) rows.push(['Monthly contribution', m(r.contribution), true]);
+  const texte = `${K.name} legal aid money test: ${verdict}. ${reason[r.reason] ?? ''}`;
+
+  return (
+    <Shell id={id}
+      form={<>
+        <SelectField id={`${id}-c`} label="Where your case is" value={c} onChange={changeCountry} options={(Object.keys(C) as Ctry[]).map((x) => ({ value: x, label: `${C[x].name} (${C[x].body})` }))} />
+        {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, divorce, debt, money claims and most work disputes are usually <strong>not</strong> covered. Fill this in only if your case is about housing, domestic abuse, a child at risk, or a crime.</p>}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Toggle id={`${id}-couple`} label="Partner living with you? (Answer No if they are the other side in your case)" value={v.couple} onChange={(x) => set('couple', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />
+          <NumberField id={`${id}-kids`} label={ie ? 'Dependants (children or adults)' : 'Children who depend on you'} value={n(v.kids)} onChange={(x) => set('kids', String(x))} max={12} />
+        </div>
+        <NumberField id={`${id}-gross`} label={`Money coming in ${K.per} before tax, you${i.couple ? ' and your partner' : ''}`} value={n(v.gross)} onChange={(x) => set('gross', String(x))} unit={SYMBOL[K.cur]} max={10_000_000}
+          help={ew ? 'Before tax: wages, pension, benefits (some are ignored), maintenance you receive.' : c === 'nsw' ? 'Assessable income before tax, per week.' : 'Before tax, all household earnings and benefits.'} />
+        {ew && <Toggle id={`${id}-pass`} label="Do you get Universal Credit, Pension Guarantee Credit, Income Support, or income-based Jobseeker’s Allowance or ESA?" value={v.pass} onChange={(x) => set('pass', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} />}
+        {usesNet && !i.passported && <>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <NumberField id={`${id}-tax`} label={ew ? 'Tax and National Insurance taken off (0 if none)' : 'Income tax, PRSI and USC taken off'} value={n(v.tax)} onChange={(x) => set('tax', String(x))} unit={SYMBOL[K.cur]} max={1_000_000} />
+            <NumberField id={`${id}-housing`} label="Rent or mortgage" value={n(v.housing)} onChange={(x) => set('housing', String(x))} unit={SYMBOL[K.cur]} max={1_000_000}
+              help={ew ? `Capped at ${m(P.legalAid.ew.housingCapSingle)} if you live alone with no dependants.` : `Counted up to ${m(P.legalAid.ie.housingCap)} a year.`} />
+          </div>
+          <NumberField id={`${id}-care`} label="Childcare you pay" value={n(v.care)} onChange={(x) => set('care', String(x))} unit={SYMBOL[K.cur]} max={1_000_000} />
+        </>}
+        {c !== 'nz' && <NumberField id={`${id}-cap`} label="Savings and other things of value (not your home)" value={n(v.cap)} onChange={(x) => set('cap', String(x))} unit={SYMBOL[K.cur]} max={100_000_000}
+          help={ew ? 'Savings, shares, a second property; not the equity in your home up to set limits, not what the case is about.' : 'Not your family home.'} />}
+      </>}
+      result={<>
+        <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
+        <Head label={Object.keys(touched).length ? `${K.body}: money test` : 'Example result (enter your own figures)'} value={Object.keys(touched).length ? verdict : `Example: ${verdict.toLowerCase()}`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'Example only'} />
+        <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
+        <Rows rows={rows} />
+        <Note>This checks money only. Legal aid also depends on the type of case and on its merits, which only the legal aid body decides.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
+        <Actions text={texte} />
+      </>} />
+  );
+}

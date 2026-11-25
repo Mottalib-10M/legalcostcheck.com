@@ -1,0 +1,1297 @@
+{
+ "_lisezmoi": "Tous les montants officiels du site. Chaque valeur relue sur la source citée le 2026-11-25 (audit : reports/audit-17-4-*.md). Les montants 2027 déjà publiés portent leur date d'effet.",
+ "year": 2026,
+ "retrieved_at": "2026-11-25",
+ "valid_from": "2026-11-25",
+ "valid_to": "2027-03-31",
+ "sources": {
+  "ex50": {
+   "url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+   "label": {
+    "en": "HM Courts & Tribunals Service — Civil court fees (EX50)"
+   },
+   "published": "2026-10-26"
+  },
+  "ex50fam": {
+   "url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/family-court-fees-ex50",
+   "label": {
+    "en": "HM Courts & Tribunals Service — Family court fees (EX50)"
+   },
+   "published": "2026-10-26"
+  },
+  "cpr26": {
+   "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part26",
+   "label": {
+    "en": "Civil Procedure Rules, Part 26 (rule 26.9, small claims track limits)"
+   },
+   "published": "2024-04-06"
+  },
+  "scotFees": {
+   "url": "https://www.scotcourts.gov.uk/taking-action/court-fees/sheriff-court-fees/",
+   "label": {
+    "en": "Scottish Courts and Tribunals Service — Sheriff court fees"
+   }
+  },
+  "ssi2026": {
+   "url": "https://www.legislation.gov.uk/ssi/2026/74/schedule/2/made",
+   "label": {
+    "en": "Sheriff Court Fees Order 2026 (SSI 2026/74), Schedule 2"
+   }
+  },
+  "niSmall": {
+   "url": "https://www.nidirect.gov.uk/articles/small-claims-process",
+   "label": {
+    "en": "nidirect — The small claims process"
+   }
+  },
+  "niFees": {
+   "url": "https://www.justice-ni.gov.uk/sites/default/files/2026-03/county-court-fee-schedule-1-april-2026_0.pdf",
+   "label": {
+    "en": "Department of Justice NI — County court fee schedule, 1 April 2026"
+   },
+   "published": "2026-04-01"
+  },
+  "niDivorce": {
+   "url": "https://www.nidirect.gov.uk/articles/getting-divorce-or-dissolving-civil-partnership",
+   "label": {
+    "en": "nidirect — Getting a divorce or dissolving a civil partnership"
+   }
+  },
+  "laaMeans": {
+   "url": "https://www.gov.uk/guidance/civil-legal-aid-means-testing",
+   "label": {
+    "en": "Legal Aid Agency — Civil legal aid: means testing"
+   },
+   "published": "2026-08-05"
+  },
+  "keycard": {
+   "url": "https://assets.publishing.service.gov.uk/media/69d611b485ac94fabd46253f/LAA_civil_legal_aid_eligibility_keycard_62.pdf",
+   "label": {
+    "en": "Legal Aid Agency — Civil legal aid eligibility Keycard 62 (from 6 April 2026)"
+   },
+   "published": "2026-04-06"
+  },
+  "crimeMeans": {
+   "url": "https://www.gov.uk/guidance/criminal-legal-aid-means-testing",
+   "label": {
+    "en": "Legal Aid Agency — Criminal legal aid: means testing"
+   },
+   "published": "2025-02-03"
+  },
+  "slab15": {
+   "url": "https://www.legislation.gov.uk/ukpga/1986/47/section/15",
+   "label": {
+    "en": "Legal Aid (Scotland) Act 1986, section 15"
+   }
+  },
+  "etGov": {
+   "url": "https://www.gov.uk/employment-tribunals",
+   "label": {
+    "en": "GOV.UK — Make a claim to an employment tribunal"
+   }
+  },
+  "si2026310": {
+   "url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+   "label": {
+    "en": "Employment Rights (Increase of Limits) Order 2026 (SI 2026/310)"
+   },
+   "published": "2026-03-16"
+  },
+  "eraTimeline": {
+   "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update",
+   "label": {
+    "en": "GOV.UK — Employment Rights Act timeline update"
+   },
+   "published": "2026-11-05"
+  },
+  "acasLimits": {
+   "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+   "label": {
+    "en": "Acas — Employment tribunal time limits"
+   },
+   "published": "2026-11-16"
+  },
+  "acasEc": {
+   "url": "https://www.acas.org.uk/early-conciliation/how-early-conciliation-works",
+   "label": {
+    "en": "Acas — How early conciliation works"
+   },
+   "published": "2026-10-01"
+  },
+  "dismissal": {
+   "url": "https://www.gov.uk/dismissal",
+   "label": {
+    "en": "GOV.UK — Dismissal: your rights"
+   }
+  },
+  "cfa2013": {
+   "url": "https://www.legislation.gov.uk/uksi/2013/689/article/5",
+   "label": {
+    "en": "Conditional Fee Agreements Order 2013, article 5"
+   }
+  },
+  "dba4": {
+   "url": "https://www.legislation.gov.uk/uksi/2013/609/regulation/4",
+   "label": {
+    "en": "Damages-Based Agreements Regulations 2013, regulation 4"
+   }
+  },
+  "dba7": {
+   "url": "https://www.legislation.gov.uk/uksi/2013/609/regulation/7",
+   "label": {
+    "en": "Damages-Based Agreements Regulations 2013, regulation 7 (employment)"
+   }
+  },
+  "sra": {
+   "url": "https://www.sra.org.uk/consumers/choosing/no-win-no-fee/",
+   "label": {
+    "en": "Solicitors Regulation Authority — No win, no fee agreements"
+   }
+  },
+  "ghr": {
+   "url": "https://www.gov.uk/guidance/solicitors-guideline-hourly-rates",
+   "label": {
+    "en": "GOV.UK — Solicitors’ guideline hourly rates (from 1 January 2026)"
+   },
+   "published": "2026-01-01"
+  },
+  "vatUk": {
+   "url": "https://www.gov.uk/vat-rates",
+   "label": {
+    "en": "GOV.UK — VAT rates"
+   },
+   "published": "2014-12-12"
+  },
+  "lim1980": {
+   "url": "https://www.legislation.gov.uk/ukpga/1980/58/section/11",
+   "label": {
+    "en": "Limitation Act 1980, section 11"
+   }
+  },
+  "nhsRes": {
+   "url": "https://resolution.nhs.uk/about/",
+   "label": {
+    "en": "NHS Resolution — About us"
+   }
+  },
+  "ieSmall": {
+   "url": "https://www.citizensinformation.ie/en/justice/courts-system/small-claims-court/",
+   "label": {
+    "en": "Citizens Information — Small claims procedure"
+   },
+   "published": "2025-12-01"
+  },
+  "ieDcFees": {
+   "url": "https://www.courts.ie/organisation-information/district-court-fees",
+   "label": {
+    "en": "Courts Service of Ireland — District Court fees"
+   },
+   "published": "2025-09-08"
+  },
+  "ieCcFees": {
+   "url": "https://www.courts.ie/organisation-information/circuit-court-fees",
+   "label": {
+    "en": "Courts Service of Ireland — Circuit Court fees"
+   }
+  },
+  "ieJuris": {
+   "url": "https://www.citizensinformation.ie/en/justice/civil-law/taking-and-appealing-a-civil-case/",
+   "label": {
+    "en": "Citizens Information — Taking and appealing a civil case"
+   },
+   "published": "2025-01-16"
+  },
+  "ieLab": {
+   "url": "https://www.legalaidboard.ie/our-legal-aid-service/apply-now/financial-eligibility-and-merits-test/contributions/calculating-your-contribution/",
+   "label": {
+    "en": "Legal Aid Board — Calculating your contribution"
+   }
+  },
+  "ieLabContrib": {
+   "url": "https://www.legalaidboard.ie/our-legal-aid-service/apply-now/financial-eligibility-and-merits-test/contributions/",
+   "label": {
+    "en": "Legal Aid Board — Contributions"
+   }
+  },
+  "ie149": {
+   "url": "https://www.irishstatutebook.ie/eli/2015/act/65/section/149/enacted/en/html",
+   "label": {
+    "en": "Legal Services Regulation Act 2015, section 149"
+   }
+  },
+  "ie150": {
+   "url": "https://www.irishstatutebook.ie/eli/2015/act/65/section/150/enacted/en/html",
+   "label": {
+    "en": "Legal Services Regulation Act 2015, section 150"
+   }
+  },
+  "ieSolicitors": {
+   "url": "https://www.citizensinformation.ie/en/justice/courtroom/solicitors/",
+   "label": {
+    "en": "Citizens Information — Solicitors"
+   },
+   "published": "2025-09-09"
+  },
+  "ieWra41": {
+   "url": "https://www.irishstatutebook.ie/eli/2015/act/16/section/41/enacted/en/html",
+   "label": {
+    "en": "Workplace Relations Act 2015, section 41"
+   }
+  },
+  "ieUda7": {
+   "url": "https://www.irishstatutebook.ie/eli/1977/act/10/section/7/enacted/en/html",
+   "label": {
+    "en": "Unfair Dismissals Act 1977, section 7"
+   }
+  },
+  "ieDivorce": {
+   "url": "https://www.courts.ie/guides/how-to-apply-for-a-divorce",
+   "label": {
+    "en": "Courts Service of Ireland — How to apply for a divorce"
+   },
+   "published": "2025-04-02"
+  },
+  "ieDivorceWho": {
+   "url": "https://www.courts.ie/guides/can-i-get-divorced",
+   "label": {
+    "en": "Courts Service of Ireland — Can I get divorced?"
+   },
+   "published": "2025-07-07"
+  },
+  "ieIrb": {
+   "url": "https://www.citizensinformation.ie/en/justice/civil-law/injuries-resolution-board/",
+   "label": {
+    "en": "Citizens Information — Injuries Resolution Board"
+   },
+   "published": "2025-11-05"
+  },
+  "ieVat": {
+   "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
+   "label": {
+    "en": "Revenue — Current VAT rates"
+   }
+  },
+  "ieLim": {
+   "url": "https://www.irishstatutebook.ie/eli/1991/act/18/section/3/enacted/en/html",
+   "label": {
+    "en": "Statute of Limitations (Amendment) Act 1991, section 3"
+   }
+  },
+  "onLimit": {
+   "url": "https://www.ontario.ca/laws/regulation/000626",
+   "label": {
+    "en": "O. Reg. 626/00 — Small Claims Court jurisdiction and appeal limit"
+   },
+   "published": "2025-10-01"
+  },
+  "onFees": {
+   "url": "https://www.ontario.ca/page/fees-small-claims-court",
+   "label": {
+    "en": "Ontario — Small Claims Court fees"
+   },
+   "published": "2025-10-24"
+  },
+  "onReg332": {
+   "url": "https://www.ontario.ca/laws/regulation/160332",
+   "label": {
+    "en": "O. Reg. 332/16 — Small Claims Court fees and allowances"
+   },
+   "published": "2025-12-19"
+  },
+  "onDivorceFees": {
+   "url": "https://www.ontario.ca/laws/regulation/920293",
+   "label": {
+    "en": "O. Reg. 293/92 — Superior Court of Justice and Court of Appeal fees"
+   },
+   "published": "2025-12-19"
+  },
+  "divorceAct": {
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/d-3.4/page-2.html",
+   "label": {
+    "en": "Divorce Act, section 8"
+   },
+   "published": "2026-11-16"
+  },
+  "laoCert": {
+   "url": "https://www.legalaid.on.ca/wp-content/uploads/Certificate-FET-numbers-EN.pdf",
+   "label": {
+    "en": "Legal Aid Ontario — Certificate financial eligibility (version 2025-08)"
+   },
+   "published": "2025-08-01"
+  },
+  "laoDuty": {
+   "url": "https://www.legalaid.on.ca/?p=18110854",
+   "label": {
+    "en": "Legal Aid Ontario — Duty counsel financial eligibility increase"
+   },
+   "published": "2025-03-03"
+  },
+  "onSolAct": {
+   "url": "https://www.ontario.ca/laws/statute/90s15",
+   "label": {
+    "en": "Solicitors Act (Ontario), section 28.1"
+   }
+  },
+  "onReg563": {
+   "url": "https://www.ontario.ca/laws/regulation/200563",
+   "label": {
+    "en": "O. Reg. 563/20 — Contingency fee agreements"
+   },
+   "published": "2022-01-01"
+  },
+  "bcCrt": {
+   "url": "https://civilresolutionbc.ca/resources/fees",
+   "label": {
+    "en": "Civil Resolution Tribunal — Fees"
+   }
+  },
+  "bcSmall": {
+   "url": "https://www2.gov.bc.ca/gov/content/justice/courthouse-services/small-claims",
+   "label": {
+    "en": "Government of British Columbia — Small claims"
+   },
+   "published": "2026-08-12"
+  },
+  "bcRules": {
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/261_93_05b",
+   "label": {
+    "en": "BC Small Claims Rules, Schedule A (fees)"
+   }
+  },
+  "abCourt": {
+   "url": "https://albertacourts.ca/cj/areas-of-law/civil",
+   "label": {
+    "en": "Alberta Court of Justice — Civil"
+   }
+  },
+  "abFees": {
+   "url": "https://www.alberta.ca/court-fees",
+   "label": {
+    "en": "Government of Alberta — Court fees"
+   }
+  },
+  "craGst": {
+   "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+   "label": {
+    "en": "Canada Revenue Agency — GST/HST rates by province"
+   },
+   "published": "2025-04-01"
+  },
+  "bcPst": {
+   "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/publications/small-business-guide",
+   "label": {
+    "en": "Government of British Columbia — PST small business guide"
+   },
+   "published": "2026-10-01"
+  },
+  "nswLocal": {
+   "url": "https://localcourt.nsw.gov.au/about-us/jurisdictions0/civil-jurisdiction.html",
+   "label": {
+    "en": "Local Court of NSW — Civil jurisdiction"
+   },
+   "published": "2026-09-22"
+  },
+  "nswFees": {
+   "url": "https://localcourt.nsw.gov.au/locations--lists-and-forms/forms-and-fees/fees.html",
+   "label": {
+    "en": "Local Court of NSW — Fees"
+   },
+   "published": "2026-08-11"
+  },
+  "ncatFees": {
+   "url": "https://ncat.nsw.gov.au/documents/fees/ncat-fees-and-charges-schedule-as-at-1-july-2026.pdf",
+   "label": {
+    "en": "NCAT — Fees and charges schedule, 1 July 2026"
+   },
+   "published": "2026-07-01"
+  },
+  "vcatGoods": {
+   "url": "https://www.vcat.vic.gov.au/case-types/goods-and-services/apply-goods-and-services",
+   "label": {
+    "en": "VCAT — Apply: goods and services"
+   }
+  },
+  "mcvFees": {
+   "url": "https://www.mcv.vic.gov.au/sites/default/files/2026-06/Court%20Fees%20and%20Costs%20Ready%20Reckoner%20-%201%20July%202026.pdf",
+   "label": {
+    "en": "Magistrates’ Court of Victoria — Court fees ready reckoner, 1 July 2026"
+   },
+   "published": "2026-07-01"
+  },
+  "qcatDebt": {
+   "url": "https://www.qcat.qld.gov.au/case-types/debt-disputes",
+   "label": {
+    "en": "QCAT — Debt disputes"
+   },
+   "published": "2024-11-29"
+  },
+  "qcatFees": {
+   "url": "https://www.qcat.qld.gov.au/resources/fees-and-allowances",
+   "label": {
+    "en": "QCAT — Fees and allowances"
+   },
+   "published": "2026-07-01"
+  },
+  "fcfcoaFees": {
+   "url": "https://www.fcfcoa.gov.au/fl/fees/fl-fees",
+   "label": {
+    "en": "Federal Circuit and Family Court of Australia — Family law fees"
+   },
+   "published": "2026-07-01"
+  },
+  "lanswIncome": {
+   "url": "https://www.legalaid.nsw.gov.au/for-lawyers/policy-online/eligibility-tests/means-test/income-test",
+   "label": {
+    "en": "Legal Aid NSW — Means test: income test"
+   }
+  },
+  "lanswAssets": {
+   "url": "https://www.legalaid.nsw.gov.au/for-lawyers/policy-online/eligibility-tests/means-test/assets-test",
+   "label": {
+    "en": "Legal Aid NSW — Means test: assets test"
+   }
+  },
+  "qldLpa": {
+   "url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/current/act-2007-024",
+   "label": {
+    "en": "Legal Profession Act 2007 (Qld), sections 324 and 325"
+   },
+   "published": "2025-07-01"
+  },
+  "fwUd": {
+   "url": "https://www.fairwork.gov.au/ending-employment/unfair-dismissal",
+   "label": {
+    "en": "Fair Work Ombudsman — Unfair dismissal"
+   }
+  },
+  "fwAwr": {
+   "url": "https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026",
+   "label": {
+    "en": "Fair Work Ombudsman — Annual wage review 2026"
+   },
+   "published": "2026-05-28"
+  },
+  "atoGst": {
+   "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works",
+   "label": {
+    "en": "Australian Taxation Office — How GST works"
+   },
+   "published": "2026-09-14"
+  },
+  "nzDt": {
+   "url": "https://www.disputestribunal.govt.nz/forms-and-fees/",
+   "label": {
+    "en": "Disputes Tribunal of New Zealand — Forms and fees"
+   },
+   "published": "2026-07-27"
+  },
+  "nzDtLimit": {
+   "url": "https://www.justice.govt.nz/about/news-and-media/news/disputes-tribunal-financial-jurisdiction-set-to-increase/",
+   "label": {
+    "en": "Ministry of Justice NZ — Disputes Tribunal financial jurisdiction set to increase"
+   },
+   "published": "2026-01-16"
+  },
+  "nzFees": {
+   "url": "https://www.justice.govt.nz/about/fees/",
+   "label": {
+    "en": "Ministry of Justice NZ — Fees"
+   },
+   "published": "2026-07-01"
+  },
+  "nzLaElig": {
+   "url": "https://www.justice.govt.nz/courts/going-to-court/legal-aid/get-legal-aid/can-i-get-family-or-civil-legal-aid/",
+   "label": {
+    "en": "Ministry of Justice NZ — Can I get family or civil legal aid?"
+   },
+   "published": "2026-07-31"
+  },
+  "nzLaRepay": {
+   "url": "https://www.justice.govt.nz/courts/going-to-court/legal-aid/do-you-need-to-pay-back-your-legal-aid/",
+   "label": {
+    "en": "Ministry of Justice NZ — Do you need to pay back your legal aid?"
+   },
+   "published": "2026-06-09"
+  },
+  "nzEra": {
+   "url": "https://www.era.govt.nz/resolution-process/fees",
+   "label": {
+    "en": "Employment Relations Authority — Fees"
+   },
+   "published": "2026-07-27"
+  },
+  "nzPg": {
+   "url": "https://www.employment.govt.nz/resolving-problems/how-to-resolve-problems/personal-grievances",
+   "label": {
+    "en": "Employment New Zealand — Personal grievances"
+   }
+  },
+  "nzDivorce": {
+   "url": "https://www.justice.govt.nz/family/separation-divorce/apply-for-a-divorce/",
+   "label": {
+    "en": "Ministry of Justice NZ — Apply for a divorce"
+   },
+   "published": "2026-11-03"
+  },
+  "nzGst": {
+   "url": "https://www.ird.govt.nz/gst",
+   "label": {
+    "en": "Inland Revenue NZ — GST"
+   }
+  },
+  "cpr27": {
+   "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27",
+   "label": {
+    "en": "Civil Procedure Rules, Part 27 (rule 27.14, costs on the small claims track)"
+   }
+  },
+  "vcatRep": {
+   "url": "https://www.vcat.vic.gov.au/what-vcat-does/legal-and-professional-representation",
+   "label": {
+    "en": "VCAT — Legal and professional representation"
+   }
+  }
+ },
+ "juris": {
+  "ew": {
+   "name": "England and Wales — County Court money claim",
+   "short": "England and Wales",
+   "country": "UK",
+   "cur": "GBP",
+   "forum": "County Court. Claims up to £10,000 are “small claims”: simple, no lawyer needed. Same fee online and on paper.",
+   "limit": 10000,
+   "overOk": true,
+   "issue": [
+    {
+     "upTo": 300,
+     "fee": 35
+    },
+    {
+     "upTo": 500,
+     "fee": 50
+    },
+    {
+     "upTo": 1000,
+     "fee": 70
+    },
+    {
+     "upTo": 1500,
+     "fee": 80
+    },
+    {
+     "upTo": 3000,
+     "fee": 115
+    },
+    {
+     "upTo": 5000,
+     "fee": 205
+    },
+    {
+     "upTo": 10000,
+     "fee": 455
+    },
+    {
+     "upTo": 200000,
+     "pct": 0.05
+    },
+    {
+     "upTo": null,
+     "fee": 10000
+    }
+   ],
+   "hearing": [
+    {
+     "upTo": 300,
+     "fee": 27
+    },
+    {
+     "upTo": 500,
+     "fee": 59
+    },
+    {
+     "upTo": 1000,
+     "fee": 85
+    },
+    {
+     "upTo": 1500,
+     "fee": 123
+    },
+    {
+     "upTo": 3000,
+     "fee": 181
+    },
+    {
+     "upTo": 10000,
+     "fee": 346
+    },
+    {
+     "upTo": 25000,
+     "fee": 619
+    },
+    {
+     "upTo": null,
+     "fee": 1334
+    }
+   ],
+   "hearingLabel": "Hearing fee",
+   "lawyers": "You can use one, but you pay them yourself, even if you win",
+   "costsRule": "You may repay the other side’s court fees and small expenses, normally not their lawyer",
+   "sources": [
+    "ex50",
+    "cpr26",
+    "cpr27"
+   ],
+   "note": "Claims over £10,000 leave the small claims track and have higher hearing fees.",
+   "start": "https://www.gov.uk/make-court-claim-for-money",
+   "startLabel": "Next step: start your claim online (Money Claim Online, GOV.UK)"
+  },
+  "scot": {
+   "name": "Scotland — Simple Procedure (sheriff court)",
+   "short": "Scotland",
+   "country": "UK",
+   "cur": "GBP",
+   "forum": "Sheriff court, Simple Procedure for claims of £5,000 or less.",
+   "limit": 5000,
+   "issue": [
+    {
+     "upTo": 300,
+     "fee": 23
+    },
+    {
+     "upTo": null,
+     "fee": 127
+    }
+   ],
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "scotFees",
+    "ssi2026"
+   ],
+   "note": "From 1 April 2027 the fee for claims over £300 rises to £131.",
+   "start": "https://www.scotcourts.gov.uk/taking-action/simple-procedure/",
+   "startLabel": "Next step: how to start a Simple Procedure claim (Scottish Courts)"
+  },
+  "ni": {
+   "name": "Northern Ireland — small claims (County Court)",
+   "short": "Northern Ireland",
+   "country": "UK",
+   "cur": "GBP",
+   "forum": "County Court small claims, up to £5,000, not for personal injury or road traffic claims.",
+   "limit": 5000,
+   "issue": [
+    {
+     "upTo": 300,
+     "fee": 49
+    },
+    {
+     "upTo": 500,
+     "fee": 81
+    },
+    {
+     "upTo": 1000,
+     "fee": 113
+    },
+    {
+     "upTo": 3000,
+     "fee": 163
+    },
+    {
+     "upTo": null,
+     "fee": 244
+    }
+   ],
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "niSmall",
+    "niFees"
+   ]
+  },
+  "ie": {
+   "name": "Ireland — Small Claims procedure (District Court)",
+   "short": "Ireland",
+   "country": "IE",
+   "cur": "EUR",
+   "forum": "Small Claims Registrar of the District Court, consumer and some business claims up to €2,000. Not for debts or personal injury.",
+   "limit": 2000,
+   "issue": [
+    {
+     "upTo": null,
+     "fee": 25
+    }
+   ],
+   "lawyers": "Not needed: the court office handles the claim",
+   "costsRule": "Low: the procedure is built to be used without a solicitor",
+   "sources": [
+    "ieSmall",
+    "ieDcFees"
+   ],
+   "start": "https://www.courts.ie/small-claims",
+   "startLabel": "Next step: make a small claim (Courts Service of Ireland)"
+  },
+  "on": {
+   "name": "Ontario — Small Claims Court",
+   "short": "Ontario",
+   "country": "CA",
+   "cur": "CAD",
+   "forum": "Small Claims Court, claims up to $50,000 since 1 October 2025. Same fee online and on paper.",
+   "limit": 50000,
+   "issue": [
+    {
+     "upTo": null,
+     "fee": 108
+    }
+   ],
+   "hearing": [
+    {
+     "upTo": null,
+     "fee": 308
+    }
+   ],
+   "hearingLabel": "Fee to fix a trial date",
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "onLimit",
+    "onFees",
+    "onReg332"
+   ],
+   "note": "Frequent claimants (10 or more claims a year at the same office) pay $228 to file and $403 to fix a trial date."
+  },
+  "bc_crt": {
+   "name": "British Columbia — Civil Resolution Tribunal",
+   "short": "BC (Civil Resolution Tribunal)",
+   "country": "CA",
+   "cur": "CAD",
+   "forum": "Online tribunal for most small claims up to $5,000.",
+   "limit": 5000,
+   "issue": [
+    {
+     "upTo": 3000,
+     "fee": 100
+    },
+    {
+     "upTo": null,
+     "fee": 150
+    }
+   ],
+   "issueOnline": [
+    {
+     "upTo": 3000,
+     "fee": 75
+    },
+    {
+     "upTo": null,
+     "fee": 125
+    }
+   ],
+   "hearing": [
+    {
+     "upTo": null,
+     "fee": 50
+    }
+   ],
+   "hearingLabel": "Fee for a final decision",
+   "lawyers": "Most people represent themselves; ask the tribunal before using a lawyer",
+   "costsRule": "Set by the tribunal’s rules",
+   "sources": [
+    "bcCrt",
+    "bcSmall"
+   ],
+   "start": "https://civilresolutionbc.ca/",
+   "startLabel": "Next step: start your claim at the Civil Resolution Tribunal"
+  },
+  "bc_pc": {
+   "name": "British Columbia — Provincial Court (Small Claims)",
+   "short": "BC (Provincial Court)",
+   "country": "CA",
+   "cur": "CAD",
+   "forum": "Small claims from $5,000.01 up to $35,000.",
+   "limit": 35000,
+   "issue": [
+    {
+     "upTo": 3000,
+     "fee": 100
+    },
+    {
+     "upTo": null,
+     "fee": 156
+    }
+   ],
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "bcSmall",
+    "bcRules"
+   ]
+  },
+  "ab": {
+   "name": "Alberta — Court of Justice (Civil)",
+   "short": "Alberta",
+   "country": "CA",
+   "cur": "CAD",
+   "forum": "Alberta Court of Justice, civil claims up to $100,000.",
+   "limit": 100000,
+   "issue": [
+    {
+     "upTo": 7500,
+     "fee": 100
+    },
+    {
+     "upTo": null,
+     "fee": 200
+    }
+   ],
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "abCourt",
+    "abFees"
+   ]
+  },
+  "nsw": {
+   "name": "New South Wales — Local Court, Small Claims Division",
+   "short": "New South Wales",
+   "country": "AU",
+   "cur": "AUD",
+   "forum": "Local Court Small Claims Division, claims up to $20,000. Flat fee whatever the amount.",
+   "limit": 20000,
+   "issue": [
+    {
+     "upTo": null,
+     "fee": 179
+    }
+   ],
+   "lawyers": "Allowed, not required",
+   "costsRule": "Depends on the court’s own costs rules",
+   "sources": [
+    "nswLocal",
+    "nswFees"
+   ],
+   "note": "A corporation pays $358. Consumer claims can also go to NCAT, from $64."
+  },
+  "vic": {
+   "name": "Victoria — VCAT, goods and services claims",
+   "short": "Victoria (VCAT)",
+   "country": "AU",
+   "cur": "AUD",
+   "forum": "Victorian Civil and Administrative Tribunal, consumer and trader disputes.",
+   "limit": null,
+   "issue": [
+    {
+     "upTo": 15000,
+     "fee": 67.4
+    },
+    {
+     "upTo": null,
+     "fee": 222.8
+    }
+   ],
+   "lawyers": "Only with VCAT’s permission, unless you have an automatic right",
+   "costsRule": "Each party usually pays its own legal costs",
+   "sources": [
+    "vcatGoods",
+    "vcatRep"
+   ],
+   "note": "Health Care Card holders pay no fee. Claims over $15,000 can carry hearing fees."
+  },
+  "qld": {
+   "name": "Queensland — QCAT, minor civil disputes",
+   "short": "Queensland (QCAT)",
+   "country": "AU",
+   "cur": "AUD",
+   "forum": "Queensland Civil and Administrative Tribunal, minor civil disputes up to $25,000.",
+   "limit": 25000,
+   "issue": [
+    {
+     "upTo": 1000,
+     "fee": 96.3
+    },
+    {
+     "upTo": 10000,
+     "fee": 164.3
+    },
+    {
+     "upTo": null,
+     "fee": 405.6
+    }
+   ],
+   "lawyers": "Most people represent themselves; ask the tribunal before using a lawyer",
+   "costsRule": "Set by the court’s or tribunal’s own costs rules",
+   "sources": [
+    "qcatDebt",
+    "qcatFees"
+   ]
+  },
+  "nz": {
+   "name": "New Zealand — Disputes Tribunal",
+   "short": "New Zealand",
+   "country": "NZ",
+   "cur": "NZD",
+   "forum": "Disputes Tribunal, claims up to $60,000 since 24 January 2026.",
+   "limit": 60000,
+   "issue": [
+    {
+     "upTo": 1999.99,
+     "fee": 62
+    },
+    {
+     "upTo": 4999.99,
+     "fee": 124
+    },
+    {
+     "upTo": 30000,
+     "fee": 248
+    },
+    {
+     "upTo": null,
+     "fee": 496
+    }
+   ],
+   "lawyers": "Not allowed to present your case at the hearing",
+   "costsRule": "Set by the Disputes Tribunal rules",
+   "sources": [
+    "nzDt",
+    "nzDtLimit"
+   ]
+  }
+ },
+ "legalAid": {
+  "ew": {
+   "grossMonthly": 2657,
+   "childrenIncluded": 4,
+   "grossPerExtraChild": 222,
+   "disposableMonthly": 733,
+   "capital": 8000,
+   "capitalImmigration": 3000,
+   "partnerAllowance": 237.25,
+   "childAllowance": 381.86,
+   "employmentAllowance": 45,
+   "housingCapSingle": 545,
+   "contributionCapital": 3000,
+   "bands": [
+    {
+     "from": 316,
+     "fixed": 0,
+     "rate": 0.35,
+     "over": 311
+    },
+    {
+     "from": 466,
+     "fixed": 53.9,
+     "rate": 0.45,
+     "over": 465
+    },
+    {
+     "from": 617,
+     "fixed": 121.85,
+     "rate": 0.7,
+     "over": 616
+    }
+   ],
+   "keycard": "Keycard 62",
+   "from": "2026-04-06"
+  },
+  "ewCrime": {
+   "funded": 12475,
+   "notFunded": 22325
+  },
+  "scot": {
+   "civilDisposableYear": 26239,
+   "contributionAboveYear": 3521,
+   "capitalRefusal": 13017,
+   "capitalContribution": 7853,
+   "aaWeek": 245,
+   "aaContributionWeek": 105,
+   "aaCapital": 1716
+  },
+  "ie": {
+   "disposableLimit": 18000,
+   "capitalLimit": 100000,
+   "partnerAllowance": 3500,
+   "dependantAllowance": 1600,
+   "housingCap": 8000,
+   "childcarePerChild": 6000,
+   "minAdvice": 30,
+   "maxAdvice": 150,
+   "minAid": 130
+  },
+  "nz": {
+   "single": [
+    28984,
+    45900,
+    66005,
+    75006,
+    83816,
+    93696
+   ],
+   "partnered": [
+    45900,
+    66005,
+    75006,
+    83816,
+    93696,
+    101888
+   ],
+   "extra": 8192,
+   "from": "2025-07-01"
+  },
+  "on": {
+   "family": [
+    18795,
+    32131,
+    39352,
+    45440,
+    50803
+   ],
+   "duty": 45440,
+   "dutyLarge": 50803,
+   "assets": 15000
+  },
+  "nsw": {
+   "weeklyIncome": 450,
+   "assets": 100,
+   "homeEquity": 815000
+  }
+ },
+ "nwnf": {
+  "regimes": {
+   "ew_pi": {
+    "capPct": 0.25,
+    "basis": "damages",
+    "excludesFuture": true
+   },
+   "ew_dba_pi": {
+    "capPct": 0.25,
+    "basis": "damages",
+    "excludesFuture": true
+   },
+   "ew_dba_emp": {
+    "capPct": 0.35,
+    "basis": "damages",
+    "excludesFuture": false
+   },
+   "ew_dba_other": {
+    "capPct": 0.5,
+    "basis": "damages",
+    "excludesFuture": false
+   },
+   "ie": {
+    "capPct": 0,
+    "basis": "none",
+    "excludesFuture": false
+   },
+   "au": {
+    "capPct": 0.25,
+    "basis": "costs",
+    "excludesFuture": false
+   },
+   "ca_on": {
+    "capPct": 1.0,
+    "basis": "damages",
+    "excludesFuture": false
+   }
+  },
+  "cfaSuccessFeeMax": 1.0
+ },
+ "work": {
+  "timeLimit": {
+   "monthsOld": 3,
+   "monthsNew": 6,
+   "sixMonthsFrom": "2026-10-01",
+   "ecMaxWeeks": 12
+  },
+  "awards": {
+   "weekCap": 751,
+   "compCap": 123543,
+   "minBasic": 9157,
+   "maxYears": 20,
+   "from": "2026-04-06",
+   "qualifyingYears": 2,
+   "qualifyingYearsNew": 0.5,
+   "qualifyingNewFrom": "2027-01-01",
+   "uncappedFrom": "2027-01-01",
+   "prevWeekCap": 719,
+   "prevCompCap": 118223
+  },
+  "ie": {
+   "monthsLimit": 6,
+   "monthsExtended": 12,
+   "maxWeeks": 104,
+   "appealDays": 42
+  },
+  "nz": {
+   "graceDays": 90,
+   "eraFee": 71.55
+  },
+  "au": {
+   "highIncome": 190100,
+   "cap": 95050,
+   "days": 21,
+   "from": "2026-07-01"
+  }
+ },
+ "divorce": {
+  "ew": {
+   "name": "England and Wales",
+   "cur": "GBP",
+   "fee": 628,
+   "consent": 62,
+   "contested": 321,
+   "src": "ex50fam"
+  },
+  "scot": {
+   "name": "Scotland (simplified)",
+   "cur": "GBP",
+   "fee": 156,
+   "fee2027": 160,
+   "src": "scotFees",
+   "separation": "1 year with consent, 2 years without"
+  },
+  "scotOrd": {
+   "name": "Scotland (ordinary)",
+   "cur": "GBP",
+   "fee": 191,
+   "fee2027": 196,
+   "src": "scotFees"
+  },
+  "ni": {
+   "name": "Northern Ireland",
+   "cur": "GBP",
+   "fee": 326,
+   "hearing": 407,
+   "src": "niDivorce",
+   "separation": "2 years with consent, 5 years without, unless a fault ground is used"
+  },
+  "ie": {
+   "name": "Ireland",
+   "cur": "EUR",
+   "fee": 0,
+   "separation": "2 of the previous 3 years",
+   "src": "ieDivorce"
+  },
+  "on": {
+   "name": "Ontario",
+   "cur": "CAD",
+   "fee": 214,
+   "hearing": 445,
+   "separation": "1 year",
+   "src": "onDivorceFees"
+  },
+  "au": {
+   "name": "Australia",
+   "cur": "AUD",
+   "fee": 1170,
+   "reduced": 390,
+   "consent": 215,
+   "src": "fcfcoaFees",
+   "separation": "12 months"
+  },
+  "nz": {
+   "name": "New Zealand",
+   "cur": "NZD",
+   "fee": 247,
+   "separation": "2 years",
+   "src": "nzFees"
+  }
+ },
+ "rates": {
+  "bands": [
+   "London 1",
+   "London 2",
+   "London 3",
+   "National 1",
+   "National 2"
+  ],
+  "from": "2026-01-01",
+  "ghr": {
+   "A": [
+    579,
+    422,
+    319,
+    295,
+    288
+   ],
+   "B": [
+    393,
+    327,
+    262,
+    247,
+    247
+   ],
+   "C": [
+    305,
+    276,
+    209,
+    201,
+    200
+   ],
+   "D": [
+    210,
+    157,
+    146,
+    142,
+    142
+   ]
+  }
+ },
+ "tax": {
+  "uk": {
+   "rate": 0.2,
+   "label": "VAT",
+   "cur": "GBP"
+  },
+  "ie": {
+   "rate": 0.23,
+   "label": "VAT",
+   "cur": "EUR"
+  },
+  "nz": {
+   "rate": 0.15,
+   "label": "GST",
+   "cur": "NZD"
+  },
+  "on": {
+   "rate": 0.13,
+   "label": "HST",
+   "cur": "CAD"
+  },
+  "bc": {
+   "rate": 0.12,
+   "label": "GST + PST",
+   "cur": "CAD"
+  },
+  "ab": {
+   "rate": 0.05,
+   "label": "GST",
+   "cur": "CAD"
+  },
+  "au": {
+   "rate": 0.1,
+   "label": "GST",
+   "cur": "AUD"
+  }
+ },
+ "limitation": {
+  "ukPiYears": 3,
+  "ieYears": 2
+ },
+ "limits": {
+  "ewPi": 1500,
+  "ewRta": 5000,
+  "ewHousing": 1000,
+  "ewFast": 25000,
+  "ieDistrict": 15000,
+  "ieCircuit": 75000,
+  "ieCircuitPi": 60000,
+  "irbOnline": 45,
+  "irbPaper": 90,
+  "nzDistrictFiling": 275,
+  "nzDistrictHearing": 1240,
+  "onFrequentClaim": 228,
+  "onDefence": 77,
+  "nswCorp": 358,
+  "ncatLow": 64
+ }
+}

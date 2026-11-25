@@ -1,0 +1,21 @@
+---
+/** Aiguillage vers l'outil d'une page (`tool` de la page, réglages `outil`). Hydraté au chargement : c'est le premier écran. */
+import ClaimTool from './ClaimTool';
+import AidTool from './AidTool';
+import NwnfTool from './NwnfTool';
+import { DeadlineTool, AwardTool } from './WorkTools';
+import { RatesTool, QuoteTool, DivorceTool } from './FeeTools';
+import type { Tool } from '../../lib/guide-types';
+interface Props { tool: Tool; id: string; opts?: Record<string, string | number | boolean>; methodHref?: string }
+const { tool, id, opts = {}, methodHref } = Astro.props;
+const o = opts as Record<string, any>;
+---
+{tool === 'claim' && <ClaimTool client:load id={id} methodHref={methodHref} {...o} />}
+{tool === 'compare' && <ClaimTool client:load id={id} mode="compare" methodHref={methodHref} {...o} />}
+{tool === 'aid' && <AidTool client:load id={id} methodHref={methodHref} {...o} />}
+{tool === 'nwnf' && <NwnfTool client:load id={id} methodHref={methodHref} {...o} />}
+{tool === 'deadline' && <DeadlineTool client:load id={id} methodHref={methodHref} {...o} />}
+{tool === 'award' && <AwardTool client:load id={id} methodHref={methodHref} />}
+{tool === 'rates' && <RatesTool client:load id={id} methodHref={methodHref} />}
+{tool === 'quote' && <QuoteTool client:load id={id} methodHref={methodHref} {...o} />}
+{tool === 'divorce' && <DivorceTool client:load id={id} methodHref={methodHref} {...o} />}

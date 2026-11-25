@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Legal Cost Check: report a court fee or legal aid threshold that has changed, ask about the method, or embed the court fee calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Report a figure</h2>
+    <p>Send the link to the official page that shows the new fee or threshold, or the link of your calculation (it holds only the figures you typed). Please do not send details of your own case: we cannot advise on it and do not need it.</p>
+    <h2>What we cannot do</h2>
+    <p>We do not give legal advice, recommend a solicitor or pass your enquiry to a firm. For help with your case: Citizens Advice in the UK, Citizens Information in Ireland, your provincial or state legal aid body in Canada and Australia, Community Law in New Zealand.</p>
+    <h2>Embed the calculator</h2>
+    <p>Advice centres, tenants’ groups and consumer sites can embed the court fee calculator free of charge: the code is on <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Legal Cost Check; details in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,50 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : chaque règle appliquée par les outils, ses limites, les tests. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { P } from '../../lib/engine/params';
+import * as M from '../../lib/engine/index';
+import { money } from '../../lib/money';
+import { displayDate } from '../../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'en';
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const g = (n: number) => money(n, 'GBP', Number.isInteger(n) ? 0 : 2);
+const title = 'Method: how Legal Cost Check works out fees and tests';
+const description = 'How the calculators work: court fee bands, legal aid money tests, no-win-no-fee caps, tribunal deadlines, unfair dismissal awards, guideline rates and taxes.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const L = P.legalAid.ew, W = P.work.awards, T = P.work.timeLimit;
+const ex = M.aidEW({ couple: false, children: 0, gross: 1900, tax: 160, housing: 700, childcare: 0, capital: 2000, passported: false, employed: true });
+const nw = M.nwnf({ regime: 'ew_pi', damages: 20000, futureLoss: 5000, askPct: 40, extras: 0, legalCosts: 0 });
+const aw = M.unfairAward(45, 6, 650, 15000, P.work.awards.from);
+const sources = Object.values(P.sources);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <p>Every figure the calculators use sits in one file, <code>src/data/params-2026.json</code>, read against official sources on {d(P.retrieved_at)}. No page types a figure by hand: the text and the calculators read the same file. Where an official page could not confirm a rule, the site leaves it out instead of guessing.</p>
+    <h2>1. Court and tribunal fees</h2>
+    <p>Each court or tribunal has a list of bands: an upper amount and a fixed fee, or a percentage with an optional floor and ceiling. The calculator takes the first band whose upper amount is at least your claim. Where a tribunal charges less online (the British Columbia Civil Resolution Tribunal), both fees are shown and the lower one counts in the total. A hearing fee is added only where the court charges one and only once the claim is defended. A claim above a court’s limit is flagged; in England and Wales it is priced on the fast or multi-track instead, using the same EX50 leaflet.</p>
+    <p>Example: a {g(4000)} claim in England and Wales pays {g(M.claimCost('ew', 4000).issue)} to issue and {g(M.claimCost('ew', 4000).hearing ?? 0)} for a hearing.</p>
+    <h2>2. Legal aid money tests</h2>
+    <p><strong>England and Wales</strong> (civil legal aid, {L.keycard}, from {d(L.from)}): gross monthly income must not exceed {g(L.grossMonthly)}, plus {g(L.grossPerExtraChild)} for each child beyond the {L.childrenIncluded}th. Disposable income is gross income less income tax and National Insurance, housing costs (capped at {g(L.housingCapSingle)} for a single person with no dependants), childcare, {g(L.employmentAllowance)} for a person in work, {g(L.partnerAllowance)} for a partner and {g(L.childAllowance)} per child. It must not exceed {g(L.disposableMonthly)}. Above the first contribution band a monthly contribution is due, worked out band by band as in the Keycard. Capital must not exceed {g(L.capital)}. A passporting benefit skips the income test. Example: a single person earning {g(1900)} gross with {g(700)} rent has {g(ex.disposable)} disposable income and pays {g(ex.contribution)} a month.</p>
+    <p><strong>Ireland</strong>: annual disposable income below {money(P.legalAid.ie.disposableLimit, 'EUR')} after the Board’s allowances, capital below {money(P.legalAid.ie.capitalLimit, 'EUR')}; the minimum contribution is shown, but the formula above it is not published, so the site does not compute it. <strong>Ontario</strong>: gross family income below the Legal Aid Ontario table for family size. <strong>New South Wales</strong>: net assessable income of {money(P.legalAid.nsw.weeklyIncome, 'AUD')} a week or less; the assets test with its exemptions is not computed. <strong>New Zealand</strong>: gross income below the Ministry of Justice threshold for your household. None of the tests checks the type of case or its merits.</p>
+    <h2>3. No win no fee caps</h2>
+    <p>The deduction from compensation is the lower of what your agreement asks and the legal cap. England and Wales: {Math.round(P.nwnf.regimes.ew_pi.capPct * 100)}% of damages for pain and past losses in personal injury, future losses excluded; {Math.round(P.nwnf.regimes.ew_dba_emp.capPct * 100)}% of the sums recovered in employment claims under a damages-based agreement; {Math.round(P.nwnf.regimes.ew_dba_other.capPct * 100)}% in other claims, VAT included. Queensland: an uplift of no more than {Math.round(P.nwnf.regimes.au.capPct * 100)}% of the legal costs, disbursements excluded. Ontario: no prescribed percentage, but never more than the client recovers. Ireland: no percentage of damages at all. Example: on {g(20000)} with {g(5000)} of future losses and an agreement asking {40}%, the cap is {g(nw.cap)} and you keep {g(nw.keep)}.</p>
+    <h2>4. Employment tribunal deadlines and awards</h2>
+    <p>The time limit is {T.monthsNew} months less one day for claims arising on or after {d(T.sixMonthsFrom)}, {T.monthsOld} months before. Early conciliation stops the clock between Day A and Day B (Employment Rights Act 1996, s.207B); if the limit would end within a month after Day B, it ends one month after Day B. Conciliation started after the limit has passed does not extend it. The basic award counts each complete year of service, up to {W.maxYears}, at one and a half weeks’ pay from age 41, one week from 22 to 40 and half a week below 22, with a week capped at {g(W.weekCap)} from {d(W.from)}. The compensatory award is capped at the lower of {g(W.compCap)} and 52 weeks’ gross pay; the government has announced that the cap goes for dismissals from {d(W.uncappedFrom)}, and the calculator applies that date. Example: age 45, 6 years, {g(650)} a week: basic award {g(aw.basic)}.</p>
+    <h2>5. Lawyers’ rates and taxes</h2>
+    <p>Guideline hourly rates are those published for England and Wales from {d(P.rates.from)}, by location band and grade. Tax on fees: VAT {Math.round(P.tax.uk.rate * 100)}% (UK), {Math.round(P.tax.ie.rate * 100)}% (Ireland), HST {Math.round(P.tax.on.rate * 100)}% (Ontario), GST and PST {Math.round(P.tax.bc.rate * 100)}% (British Columbia), GST {Math.round(P.tax.ab.rate * 100)}% (Alberta), GST {Math.round(P.tax.au.rate * 100)}% (Australia), GST {Math.round(P.tax.nz.rate * 100)}% (New Zealand). Disbursements are left as typed, because tax on them depends on the item.</p>
+    <h2>6. Dates and 2027</h2>
+    <p>Fees and thresholds already published for 2027 are shown next to today’s figure with their start date: Scottish court fees from 1 April 2027, the end of the unfair dismissal cap and the six-month qualifying period from 1 January 2027 (announced, subject to Parliament). Ontario small claims fees will be indexed from 1 January 2027; the amounts were not published when we checked, so today’s are shown.</p>
+    <h2>7. Tests</h2>
+    <p>Fee bands at each boundary, the legal aid tests at their limits, every cap and the deadline rules are tested in <code>src/lib/engine/*.test.ts</code>; a failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul><li>It gives no legal advice and does not assess the merits of a case.</li><li>It does not decide legal aid: only the legal aid body does.</li><li>It recommends no firm and passes on no details.</li></ul>
+    <p>Report an error to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>: see the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label.en}</a>{'published' in s && s.published ? `, published ${d(s.published as string)}` : ''}, read {d(P.retrieved_at)}</li>)}</ul>
+  </div>
+</PageLayout>

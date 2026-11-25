@@ -1,0 +1,21 @@
+{
+ "name": "Legal Cost Check",
+ "short_name": "Legal Cost Check",
+ "description": "Court fees, small claims, legal aid eligibility and no-win-no-fee deductions for the UK, Ireland, Canada, Australia and New Zealand, from official fee schedules.",
+ "start_url": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#C8102E",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

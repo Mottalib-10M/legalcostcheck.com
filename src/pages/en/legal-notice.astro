@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Who publishes Legal Cost Check, who hosts it, what the checkers do and do not do, which official fee schedules are reused and the limits of liability for estimates." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Legal notice</h1>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>Responsible for the content of {SITE_URL}: {AUTHOR_NAME}, address as above.</p>
+    <h2>Host</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>What the site does, and what it is not</h2>
+    <p>Legal Cost Check works out, from what the visitor types, the court or tribunal fees for a claim, the first money test of civil legal aid, the share of compensation left after a no-win-no-fee deduction, employment tribunal deadlines and awards, and the total of a lawyer’s quote with tax, in England and Wales, Scotland, Northern Ireland, Ireland, Canada, Australia and New Zealand. These are estimates read from published schedules. They are not legal advice, and the site is not a court, a government body, a law firm, a claims management company or a legal aid provider. It refers no one and receives no fee for any referral.</p>
+    <h2>Reused public information</h2>
+    <p>Fee orders and schedules of HM Courts &amp; Tribunals Service, the Scottish Courts and Tribunals Service, the Department of Justice in Northern Ireland, the Courts Service of Ireland, the governments of Ontario, British Columbia and Alberta, the courts and tribunals of New South Wales, Victoria and Queensland, the Federal Circuit and Family Court of Australia and the New Zealand Ministry of Justice; legal aid eligibility rules of the bodies named on each page; statutes and regulations on the official legislation websites. Each figure is quoted with its link and the date it was read. Contains public sector information licensed under the Open Government Licence v3.0 (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="nofollow noopener" target="_blank">licence</a>).</p>
+    <h2>Limits of liability</h2>
+    <p>Figures are checked by hand against their source, with no guarantee of being free of error or current on the day you read them: fees change, usually in April or July. Do not rely on a result alone to decide whether to sue, sign an agreement or miss a deadline. Errors can be reported through the <a href={route('contact', lang)}>contact</a> page.</p>
+    <h2>Intellectual property</h2>
+    <p>Text, design and code belong to the publisher; short quotations are welcome with a link to the page.</p>
+    <h2>Embedding</h2><p>The court fee calculator can be embedded free of charge with an iframe, keeping its visible link: see the <a href={route('widget', lang)}>embed page</a>.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>Personal data and cookies</h2>
+    {GA4_ID ? (<p>What you type in the calculators stays in your browser. The site sets Google Analytics audience measurement cookies (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 13 months at most), with no advertising{CLARITY_ID && '; page stability is monitored with Microsoft Clarity, cookie-free'}. Details, legal basis and how to object: <a href={route('privacy', lang)}>privacy policy</a> and <a href={route('cookies', lang)}>cookies</a> page.</p>) : (<p>What you type in the calculators stays in your browser and the site sets no cookies{CLARITY_ID && '; page stability is monitored anonymously with Microsoft Clarity, cookie-free'}. See the <a href={route('privacy', lang)}>privacy policy</a> and the <a href={route('cookies', lang)}>cookies</a> page.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>Reporting content</h2><p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page address and the reason.</p>
+    <p>Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

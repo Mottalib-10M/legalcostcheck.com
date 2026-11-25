@@ -1,0 +1,113 @@
+/**
+ * Tribunal du travail, Grande-Bretagne : (1) date limite pour déposer l'ET1 avec la conciliation Acas,
+ * (2) indemnité de licenciement abusif (base + compensatoire, plafonds du 6 avril 2026, déplafonnement annoncé
+ * au 1er janvier 2027). Moteur : lib/engine/work.ts. Premier rendu = dates du build (RECETTE §17.5).
+ */
+import NumberField from '../ui/NumberField';
+import Toggle from '../ui/Toggle';
+import SelectField from '../ui/SelectField';
+import MentionExemple from '../calc/MentionExemple';
+import { Shell, Head, Rows, Note } from '../calc/kit';
+import Actions from './Actions';
+import { useVals, n } from './state';
+import { etDeadline, unfairAward, addDays, canClaimUnfair, qualifyingYears, type Service } from '../../lib/engine/work';
+import { P } from '../../lib/engine/params';
+import { money } from '../../lib/money';
+import { displayDate } from '../../lib/format';
+
+declare const __BUILD_DAY__: string;
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const ok = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+function DateField({ id, label, value, onChange, help }: { id: string; label: string; value: string; onChange: (v: string) => void; help?: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-navy-700">{label}</label>
+      <input id={id} type="date" value={value} onChange={(e) => onChange(e.target.value)} className="h-12 w-full rounded-lg border border-navy-300 bg-white px-3 text-base text-navy-900" />
+      {ok(value) && <p className="mt-1 text-sm font-medium text-navy-900">{d(value)}</p>}
+      {help && <p className="mt-1 text-xs text-navy-700">{help}</p>}
+    </div>
+  );
+}
+
+const dur = (y: number) => (y < 1 ? `${Math.round(y * 12)} months` : `${y} years`);
+const SERVICE = () => { const W = P.work.awards; const a = dur(W.qualifyingYearsNew), b = dur(W.qualifyingYears); return [{ value: 'short', label: `Under ${a}` }, { value: 'mid', label: `${a} to ${b}` }, { value: 'long', label: `${b} or more` }]; };
+
+/** Réponse à « puis-je agir ? » avant tout chiffre (testeurs naïfs, tour 2). */
+function CanClaim({ yes, dd }: { yes: boolean; dd: string }) {
+  const W = P.work.awards;
+  const need = dur(qualifyingYears(dd));
+  return yes
+    ? <p data-verdict className="mb-3 rounded-md border border-navy-300 bg-navy-50 px-3 py-2 text-sm text-navy-900"><strong>Can you claim? Yes.</strong> For a dismissal on {d(dd)} you need {need} with the employer to claim unfair dismissal, and you have it.</p>
+    : <p data-verdict className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Can you claim? Not for ordinary unfair dismissal.</strong> For a dismissal on {d(dd)} you need {need} with the employer{dd < W.qualifyingNewFrom ? ` (${dur(W.qualifyingYearsNew)} only for dismissals from ${d(W.qualifyingNewFrom)}, as announced)` : ''}. You can still claim with no minimum service if the real reason was discrimination, whistleblowing, pregnancy or asking for a legal right, or for unpaid wages, holiday pay or notice pay.</p>;
+}
+
+export function DeadlineTool({ id, ec = true, methodHref }: { id: string; ec?: boolean; methodHref?: string }) {
+  const base = __BUILD_DAY__;
+  const [v, set, touched] = useVals({ ev: addDays(base, -30), sv: 'long', ec: ec ? '1' : '0', a: addDays(base, -10), b: addDays(base, 15) });
+  const ev = ok(v.ev) ? v.ev : base;
+  const withEc = v.ec === '1' && ok(v.a) && ok(v.b);
+  const r = etDeadline(ev, withEc ? v.a : undefined, withEc ? v.b : undefined);
+  const T = P.work.timeLimit;
+  const rows: Array<[string, string] | [string, string, boolean]> = [
+    ['Basic time limit', `${r.months} months less one day: ${d(r.primary)}`],
+  ];
+  if (withEc && !r.ecValid) rows.push(['Early conciliation', 'Started after the time limit: it does not extend it']);
+  if (withEc && r.ecValid) rows.push(['Days paused by conciliation', `${r.paused} days`], ['Rule applied', r.oneMonthRule ? 'One month after the certificate (the later date)' : 'Time limit + paused days']);
+  rows.push(['Last day to file your claim (form ET1)', d(r.final), true]);
+  return (
+    <Shell id={id}
+      form={<>
+        <DateField id={`${id}-ev`} label="Date of dismissal, or of the act you complain about" value={v.ev} onChange={(x) => set('ev', x)} help={`From ${d(T.sixMonthsFrom)} most claims have ${T.monthsNew} months less one day; before, ${T.monthsOld} months.`} />
+        <SelectField id={`${id}-sv`} label="How long did you work for this employer?" value={v.sv} onChange={(x) => set("sv", x)} options={SERVICE()} />
+        <Toggle id={`${id}-ec`} label="Have you contacted Acas?" value={v.ec} onChange={(x) => set('ec', x)} options={[{ value: '0', label: 'Not yet' }, { value: '1', label: 'Yes' }]} />
+        {v.ec === '1' && <div className="grid gap-4 sm:grid-cols-2">
+          <DateField id={`${id}-a`} label="Day A: you notified Acas" value={v.a} onChange={(x) => set('a', x)} />
+          <DateField id={`${id}-b`} label="Day B: certificate received" value={v.b} onChange={(x) => set('b', x)} help={`Conciliation can last up to ${T.ecMaxWeeks} weeks.`} />
+        </div>}
+      </>}
+      result={<>
+        <MentionExemple lang="en" touched={touched} suppose={`Example for a dismissal 30 days ago, after ${SERVICE()[2].label.toLowerCase()} in the job`} />
+        <CanClaim yes={canClaimUnfair(v.sv as Service, ev)} dd={ev} />
+        <Head label="Last day to file your claim" value={d(r.final)} />
+        <Rows rows={rows} />
+        {v.ec !== '1' && <p className="mt-2 text-sm font-semibold text-navy-900">First step: tell Acas, the free government conciliation service, before {d(r.primary)}. It takes about ten minutes online, it is required before most claims, and your deadline is paused while they try to settle. <a href="https://www.acas.org.uk/early-conciliation" target="_blank" rel="nofollow noopener" className="underline">Contact Acas</a></p>}
+        <p className="mt-2 text-sm text-navy-900">Making a claim to the employment tribunal is free: no fee to file, no fee for the hearing.</p>
+        <Note>Estimate for England, Wales and Scotland under the Employment Rights Act 1996, s.207B. Some claims (redundancy pay, equal pay) have other limits. Do not wait for the last day.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Actions text={`Employment tribunal: last day to file ${d(r.final)}.`} />
+      </>} />
+  );
+}
+
+export function AwardTool({ id, methodHref }: { id: string; methodHref?: string }) {
+  const W = P.work.awards;
+  const [v, set, touched] = useVals({ age: '45', yrs: '6', wk: '650', loss: '15000', dd: __BUILD_DAY__ });
+  const dd = ok(v.dd) ? v.dd : __BUILD_DAY__;
+  const r = unfairAward(n(v.age), n(v.yrs), n(v.wk), n(v.loss), dd);
+  const capLabel = { statutory: `Cut to the ${money(W.compCap, 'GBP')} statutory cap`, pay52: `Cut to 52 weeks’ gross pay (${money(52 * n(v.wk), 'GBP')})`, none: 'Under both caps', uncapped: 'No cap for dismissals from 1 January 2027 (as announced)' }[r.capApplied];
+  return (
+    <Shell id={id}
+      form={<>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <NumberField id={`${id}-age`} label="Your age at dismissal" value={n(v.age)} onChange={(x) => set('age', String(x))} unit="years" max={100} />
+          <NumberField id={`${id}-yrs`} label="Complete years with this employer" value={n(v.yrs)} onChange={(x) => set('yrs', String(x))} unit="years" max={60} help={`Only the last ${W.maxYears} count.`} />
+        </div>
+        <NumberField id={`${id}-wk`} label="Gross weekly pay" value={n(v.wk)} onChange={(x) => set('wk', String(x))} unit="£" max={100000} help={`Capped at ${money(W.weekCap, 'GBP')} for the basic award (from ${d(W.from)}).`} />
+        <NumberField id={`${id}-loss`} label="Earnings and benefits lost so far and expected" value={n(v.loss)} onChange={(x) => set('loss', String(x))} unit="£" max={10_000_000} help="Net of what you earn in a new job. Tribunals expect you to look for work." />
+        <DateField id={`${id}-dd`} label="Date of dismissal" value={v.dd} onChange={(x) => set('dd', x)} />
+      </>}
+      result={<>
+        <MentionExemple lang="en" touched={touched} suppose="Example for a 45-year-old with 6 years’ service on £650 a week" />
+        <CanClaim yes={r.qualifies} dd={dd} />
+        <Head label="Possible award, before any reduction" value={money(r.total, 'GBP')} />
+        <Rows rows={[
+          ['Basic award', `${money(r.basic, 'GBP')} (${r.weeksBasic} weeks × ${money(r.weekUsed, 'GBP')})`],
+          ['Compensatory award', money(r.compensatory, 'GBP')],
+          ['Cap', capLabel],
+          ['Total', money(r.total, 'GBP'), true],
+        ]} />
+        <Note>Tribunals reduce awards for contributory fault, failure to mitigate or an unreasonable refusal of Acas’s Code; they can add up to 25% if the employer ignored it. Estimate only.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
+        <Actions text={`Unfair dismissal estimate: ${money(r.total, 'GBP')}.`} />
+      </>} />
+  );
+}
