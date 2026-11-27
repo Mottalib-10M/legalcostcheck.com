@@ -69,8 +69,9 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
   if (ew && !i.passported) rows.push(['Income before tax', `${m(i.gross)} ${K.per} ${i.gross > r.grossLimit ? '(over ✗)' : '(under ✓)'}`], ['Limit for income before tax', `${m(r.grossLimit)} ${K.per}`]);
   if (ew && !i.passported && r.housingCounted !== undefined && r.housingCounted < i.housing) rows.push(['Rent counted (the most allowed when you live alone)', m(r.housingCounted)]);
   if (ew && !i.passported && i.employed) rows.push(['Allowance for working, taken off', m(P.legalAid.ew.employmentAllowance)]);
-  if (usesNet) rows.push(['Money left after rent, tax and essentials', `${m(r.disposable)} ${K.per} ${r.disposable > r.disposableLimit ? '(over ✗)' : '(under ✓)'}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
-  else rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
+  // Prestation ouvrant droit (passported) : le revenu n'est pas testé, pas de ligne « over ✗ » qui contredirait le verdict.
+  if (usesNet && !i.passported) rows.push(['Money left after rent, tax and essentials', `${m(r.disposable)} ${K.per} ${r.disposable > r.disposableLimit ? '(over ✗)' : '(under ✓)'}`], ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]);
+  else if (!usesNet) rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
   if (r.capitalLimit) rows.push(['Savings limit', m(r.capitalLimit)]);
   if (r.contribution && ew) rows.push(['Part you would pay each month (contribution)', m(r.contribution), true]);
   // Trame 2026-11-27 (D) : le verdict en gros, le seuil qui le décide en ligne secondaire ; tu tant que les valeurs sont
