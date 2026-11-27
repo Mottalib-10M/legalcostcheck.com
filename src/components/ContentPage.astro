@@ -24,7 +24,7 @@ const path = route(page.id, lang);
 const H = helpers(lang);
 // Exemple chiffré du résumé (<!--ex-->…<!--/ex-->) : étiqueté « Example: », caché à la 1re saisie (trame 2026-11-27, D4).
 const brutResume = x.resume(H);
-const resume = brutResume.includes('<!--ex-->') ? exempleEnLigne(brutResume, '', lang) : brutResume;
+const resume = exempleEnLigne(brutResume, '', lang);
 const faqs = x.faqs(H);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));

@@ -78,8 +78,8 @@ export default function ClaimTool({ id, country, juris, amount = EXAMPLE_CLAIM, 
         {!blocked && <Rows rows={lines} />}
         {!blocked && <p className="mt-2 text-sm font-semibold text-navy-900">Win, and the court usually orders them to pay these fees back.{j === 'ew' ? ' If they ignore your claim, you can ask for judgment without a hearing and pay no hearing fee.' : ''}</p>}
         {c.overLimit && J.overOk && <Note><strong>Above the {money(J.limit ?? 0, J.cur)} small-claims limit:</strong> the claim is allocated to a higher track, with the hearing fee shown and costs that can be ordered against the loser.</Note>}
+        {j === 'ew' && <p className="mt-3 text-sm font-semibold text-navy-900">First, send a letter asking them to pay within 14 days (30 if you are a business chasing a private person). Then:</p>}
         <a href={J.start ?? P.sources[J.sources[0] as keyof typeof P.sources].url} target="_blank" rel="nofollow noopener" data-etape-suivante className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">{J.startLabel ?? `Next step: how to file with ${J.short} (official site)`} →</a>
-        {j === 'ew' && <p className="mt-1 text-center text-sm text-navy-900">Only after your letter asking them to pay within 14 days (30 if you are a business chasing a private person).</p>}
         {J.note && <Note>{J.note}</Note>}
         <Note>Fees in force today, read on the official schedule. Low income? Ask the court about a fee waiver before paying{J.country === 'UK' && j === 'ew' ? <> (in England and Wales: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">Help with Fees, on GOV.UK</a>)</> : null}.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={texte} />

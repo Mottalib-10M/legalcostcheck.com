@@ -80,6 +80,8 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
   const seuil: [string, string] = r.reason === 'capital' || r.reason === 'passported' ? ['Savings limit', m(r.capitalLimit ?? 0)]
     : usesNet && r.reason !== 'gross' ? ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]
     : [ew ? 'Limit for income before tax' : 'Income limit for your household', `${m(r.grossLimit)} ${K.per}`];
+  // Ton (D8) : « Over the limit » est un non ; un passage du test d'argent reste « Caution », pas « Yes » : le type d'affaire
+  // et le fond restent à juger (« Under the limit is not a yes », Note « checks money only »).
   const texte = `${K.name} legal aid money test: ${verdict}. ${reason[r.reason] ?? ''}`;
 
   return (
@@ -115,7 +117,7 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
         <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: check Help with Fees (GOV.UK) →</a>
         <a href="/en/divorce-cost/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">See the full cost of a divorce →</a>
       </> : <>
-        <Head label={ex ? `${K.body}: money test` : seuil[0]} value={seuil[1]} verdict reponse={verdict} rappel={r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify'} />
+        <Head label={ex ? `${K.body}: money test` : seuil[0]} value={seuil[1]} verdict reponse={verdict} ton={r.verdict === 'no' ? 'defavorable' : 'attention'} rappel={r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify'} />
         {!ex && <><p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
         <Rows rows={rows} /></>}
         {ew && Object.keys(touched).length > 0 && r.verdict !== 'no' ? <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>

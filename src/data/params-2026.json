@@ -5,6 +5,20 @@
  "valid_from": "2026-11-25",
  "valid_to": "2027-03-31",
  "sources": {
+  "hwf": {
+   "url": "https://www.gov.uk/get-help-with-court-fees",
+   "label": {
+    "en": "GOV.UK — Get help paying court and tribunal fees (Help with Fees)"
+   },
+   "retrieved": "2026-11-27"
+  },
+  "divorceApply": {
+   "url": "https://www.gov.uk/divorce/file-for-divorce",
+   "label": {
+    "en": "GOV.UK — Get a divorce: apply for a divorce (fee and Help with Fees reference number)"
+   },
+   "retrieved": "2026-11-27"
+  },
   "ex50": {
    "url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
    "label": {
@@ -1131,6 +1145,13 @@
    "days": 21,
    "from": "2026-07-01"
   }
+ },
+ "helpWithFees": {
+  "_note": "GOV.UK get-help-with-court-fees, relu le 2026-11-27 : épargne jusqu'à 4 250 £ pour un frais de 1 420 £ ou moins (65 ans ou moins) ; jusqu'à 16 000 £ quel que soit le frais si vous ou votre partenaire avez 66 ans ou plus ; Pension Credit (Guarantee Credit) ouvre droit.",
+  "savings": 4250,
+  "savingsUpToFee": 1420,
+  "savings66": 16000,
+  "src": "hwf"
  },
  "divorce": {
   "ew": {

@@ -95,19 +95,21 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
   const lawyer = v.law === '1' ? n(v.h) * n(v.r) : 0;
   // Pension Credit (Guarantee Credit) est un avantage ouvrant droit à Help with Fees (EX160) : remise totale si l'épargne passe le test.
   const hwf = j === 'ew' && v.pc === '1';
+  // Seuils d'épargne lus sur GOV.UK le 2026-11-27 (params helpWithFees) ; même phrase que la FAQ de divorce-cost.
+  const H = P.helpWithFees, epargne = `savings under ${money(H.savings, 'GBP')} (${money(H.savings66, 'GBP')} if you or your partner are 66 or over)`;
   const total = (hwf ? 0 : court) + lawyer;
   const finOpts = [{ value: '0', label: 'No, nothing to share' }, ...(K.consent ? [{ value: '1', label: 'Yes, and we agree' }] : []), ...(K.contested ? [{ value: '2', label: 'Yes, and we don’t agree' }] : [])];
   const rows: Array<[string, string] | [string, string, boolean]> = [['Application fee', K.fee ? money(K.fee, K.cur) : 'No court fee']];
   if (K.hearing) rows.push([j === 'on' ? 'Fee to place it on the list for hearing' : 'Hearing fee', money(K.hearing, K.cur)]);
   if (fin) rows.push(['Fee to make the money deal official (financial order)', money(fin, K.cur)]);
-  if (hwf) rows.push(['Help with Fees (Pension Credit, little savings)', `− ${money(court, K.cur)}`]);
+  if (hwf) rows.push(['Help with Fees (Pension Credit)', `− ${money(court, K.cur)}`]);
   if (lawyer) rows.push(['Lawyer (hours × rate)', money(lawyer, K.cur)]);
   rows.push(['Total', money(total, K.cur), true]);
   return (
     <Shell id={id}
       form={<>
         <SelectField id={`${id}-j`} label="Where you divorce" value={j} onChange={(x) => set('j', x)} options={Object.keys(D).map((x) => ({ value: x, label: D[x].name }))} />
-        {j === 'ew' && <Toggle id={`${id}-pc`} label="Do you get Pension Credit? (If your letter mentions Guarantee Credit, tap Yes)" value={v.pc} onChange={(x) => set('pc', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} help="With it, and little savings, Help with Fees (the government’s own form, online or on paper) usually removes the court fee." />}
+        {j === 'ew' && <Toggle id={`${id}-pc`} label="Do you get Pension Credit? (If your letter mentions Guarantee Credit, tap Yes)" value={v.pc} onChange={(x) => set('pc', x)} options={[{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }]} help={`With it and ${epargne}, Help with Fees usually brings the court fee to £0.`} />}
         {finOpts.length > 1 && <SelectField id={`${id}-fin`} label="Is there a house, savings or a pension to share?" value={v.fin} onChange={(x) => set('fin', x)} options={finOpts} help="Your State Pension is not shared; a work or private pension can be." />}
         <Toggle id={`${id}-law`} label="Who does the paperwork?" value={v.law} onChange={(x) => set('law', x)} options={[{ value: '0', label: 'Myself' }, { value: '1', label: 'A solicitor' }]} help="Most people apply online. Not online? Ask for the paper divorce form (called D8); Citizens Advice can help you fill it in." />
         {v.law === '1' && <div className="grid gap-4 sm:grid-cols-2">
@@ -117,10 +119,13 @@ export function DivorceTool({ id, juris = 'ew', methodHref }: { id: string; juri
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose={`Example for a divorce in ${D[juris]?.name ?? ''} without a lawyer`} />
-        <Head label={hwf ? 'What you would pay, with Help with Fees' : (lawyer ? 'Court fees, plus your lawyer' : j === 'ew' ? 'Court fee to divorce (usually £0 on Pension Credit)' : 'Court fee to divorce')} value={money(total, K.cur)} sub={hwf ? `Apply for Help with Fees before you pay; without it: ${money(court, K.cur)}` : (j === 'ew' ? 'Help with Fees is a free government form you fill in before you apply. On Pension Credit with little savings, you usually pay nothing.' : K.name)} />
-        {j === 'ew' && !hwf && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and little savings? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
+        <Head label={hwf ? 'What you would pay, with Help with Fees' : (lawyer ? 'Court fees, plus your lawyer' : j === 'ew' ? 'Court fee to divorce (usually £0 on Pension Credit)' : 'Court fee to divorce')} value={money(total, K.cur)} sub={hwf ? `If you have ${epargne}. Without Help with Fees: ${money(court, K.cur)}.` : (j === 'ew' ? undefined : K.name)} />
+        {j === 'ew' && !hwf && <p className="mt-2 text-sm font-semibold text-navy-900">Low income, Pension Credit (Guarantee Credit) or Universal Credit, and {epargne}? You may pay less, often nothing: <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="underline">check Help with Fees (GOV.UK)</a>.</p>}
         <Rows rows={rows} />
-        <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>
+        {hwf ? <>
+          <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: apply for Help with Fees (GOV.UK) →</a>
+          <p className="mt-2 text-sm text-navy-900">Online, you get a reference number: put it on your divorce application and you pay nothing upfront. On paper (form EX160), send it with a paper divorce application.</p>
+        </> : <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>}
         {!fin && (K.consent || K.contested) ? <p className="mt-2 text-sm text-navy-900">Only if the court must split a house, savings or a work pension: add {K.consent ? money(K.consent, K.cur) : ''}{K.consent && K.contested ? ' if you both agree, ' : ''}{K.contested ? `${money(K.contested, K.cur)} if not` : ''}, plus any solicitor. Nothing to share? Nothing more to pay.</p> : null}
         {K.reduced && <Note>Reduced fee of {money(K.reduced, K.cur)} if you hold a concession card or show financial hardship (both spouses, for a joint application).</Note>}
         {K.fee2027 && <Note>From 1 April 2027 this fee becomes {money(K.fee2027, K.cur)}.</Note>}
