@@ -1,0 +1,54 @@
+
+> legalcostcheck.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> legalcostcheck.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:19:09 [types] Generated 52ms
+16:19:09 [build] output: "static"
+16:19:09 [build] mode: "static"
+16:19:09 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com/dist/
+16:19:09 [build] Collecting build info...
+16:19:09 [build] ✓ Completed in 111ms.
+16:19:09 [build] Building static entrypoints...
+16:19:12 [vite] ✓ built in 2.17s
+16:19:14 [vite] ✓ built in 2.08s
+16:19:14 [build] Rearranging server assets...
+
+ generating static routes 
+16:19:14   ├─ /404.html (+14ms) 
+16:19:14   ├─ /embed/court-fee-calculator/index.html (+47ms) 
+16:19:14   ├─ /en/about/index.html (+15ms) 
+16:19:14   ├─ /en/contact/index.html (+7ms) 
+16:19:14   ├─ /en/cookies/index.html (+6ms) 
+16:19:14   ├─ /en/editorial-policy/index.html (+10ms) 
+16:19:14   ├─ /en/legal-notice/index.html (+9ms) 
+16:19:14   ├─ /en/method/index.html (+38ms) 
+16:19:14   ├─ /en/privacy/index.html (+13ms) 
+16:19:14   ├─ /en/widget/index.html (+11ms) 
+16:19:14   ├─ /en/court-fees/index.html (+15ms) 
+16:19:14   ├─ /en/employment-tribunal/index.html (+21ms) 
+16:19:14   ├─ /en/lawyer-fees/index.html (+10ms) 
+16:19:14   ├─ /en/legal-aid/index.html (+10ms) 
+16:19:14   ├─ /en/no-win-no-fee-solicitors/index.html (+39ms) 
+16:19:14   ├─ /en/employment-tribunal-claim/index.html (+12ms) 
+16:19:14   ├─ /en/legal-aid-eligibility/index.html (+11ms) 
+16:19:14   ├─ /en/no-win-no-fee-medical-negligence/index.html (+11ms) 
+16:19:14   ├─ /en/small-claims-court-fees/index.html (+11ms) 
+16:19:14   ├─ /en/solicitor-costs/index.html (+7ms) 
+16:19:14   ├─ /en/acas-early-conciliation/index.html (+9ms) 
+16:19:14   ├─ /en/legal-aid-family-law/index.html (+7ms) 
+16:19:14   ├─ /en/no-win-no-fee-work-solicitors/index.html (+5ms) 
+16:19:14   ├─ /en/real-estate-lawyer-cost/index.html (+5ms) 
+16:19:14   ├─ /en/divorce-cost/index.html (+6ms) 
+16:19:14   ├─ /en/index.html (+8ms) 
+16:19:14   ├─ /index.html (+8ms) 
+16:19:14 ✓ Completed in 427ms.
+
+16:19:14 [build] ✓ Completed in 4.74s.
+16:19:14 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:19:14 [build] 27 page(s) built in 4.90s
+16:19:14 [build] Complete!
