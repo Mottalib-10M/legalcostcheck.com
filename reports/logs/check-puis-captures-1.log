@@ -1,1 +1,16 @@
 1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com/reports/logs/legalcostcheck.com-statique-2026-11-27T16-19-06.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com/reports/logs/legalcostcheck.com-navigateur-2026-11-27T16-27-46.log
+
+> legalcostcheck.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 18 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 18 page(s) du sitemap, 0 défaut(s)
+✗ /en/
+   - téléphone : premier champ à 802 px, hors du premier écran (844)
+check-premier-ecran : 1 page(s) fautive(s) sur 16 page(s) à simulateur (18 pages lues)
+check:navigateur en échec : pas de captures
+EXIT 1

@@ -29,7 +29,7 @@ export const HOME: Home = {
   title: 'Small Claims Court Fees 2026: UK, Ireland, Canada, AU',
   description: 'Small claims court fees to file in England, Scotland, NI, Ireland, Ontario, BC, NSW, Victoria, Queensland or New Zealand, the limits and what you get back.',
   h1: 'Small claims court: what it costs to file your claim',
-  intro: 'Pick your court or tribunal, type the amount you are owed, and see the fee to file, the hearing fee and whether your claim fits under the limit.',
+  intro: 'Pick your court, type what you are owed: see the fee to file, the hearing fee and the limit.',
   resume: (h) => {
     const P = h.P;
     return `The small claims court is the cheapest way to get back money you are owed without a lawyer, but the fee to file depends on where you live and how much you claim. In England and Wales a claim for ${h.m(h.M.EXAMPLE_CLAIM, 'GBP')} costs ${fee(h, 'ew', h.M.EXAMPLE_CLAIM)} to issue and up to ${h.m(h.M.claimCost('ew', h.M.EXAMPLE_CLAIM).hearing ?? 0, 'GBP')} more if it goes to a hearing; the small claims track takes claims up to ${lim(h, 'ew')}. Scotland’s Simple Procedure takes claims up to ${lim(h, 'scot')} and Northern Ireland’s up to ${lim(h, 'ni')}. Ireland’s Small Claims procedure costs ${fee(h, 'ie', 500)} for claims up to ${lim(h, 'ie')}. Ontario’s Small Claims Court charges ${fee(h, 'on', 5000)} to file a claim of up to ${lim(h, 'on')}. New Zealand’s Disputes Tribunal hears claims up to ${lim(h, 'nz')} from ${fee(h, 'nz', 500)}. If you win, the court fee is usually added to what the other side must pay, but on the small claims track your own lawyer’s fees mostly are not. Figures read on ${h.date(P.retrieved_at)} from the court services’ own fee schedules.`;

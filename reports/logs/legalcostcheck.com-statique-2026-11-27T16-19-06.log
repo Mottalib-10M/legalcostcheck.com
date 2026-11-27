@@ -52,3 +52,63 @@ check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
 16:19:14 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
 16:19:14 [build] 27 page(s) built in 4.90s
 16:19:14 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 17 page(s)
+typo-nbsp: 184 tiret(s) cadratin remplacé(s) par une virgule
+check-snippets : 18 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com
+
+
+ Test Files  10 passed (10)
+      Tests  171 passed (171)
+   Start at  16:19:25
+   Duration  1.72s (transform 4.97s, setup 0ms, import 6.83s, tests 1.73s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 18 pages indexables, 0 à corriger
+
+. : 18 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 26 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 30 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 94 source(s) (79 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 5 bloquée(s) aux robots
+  ? 403 https://www.citizensinformation.ie/en/justice/courts-system/small-claims-court/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/civil-law/taking-and-appealing-a-civil-case/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/courtroom/solicitors/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/civil-law/injuries-resolution-board/  (à vérifier à la main)
+  ? 403 https://www.qcat.qld.gov.au/case-types/debt-disputes  (à vérifier à la main)
+   (avertissement) /en/acas-early-conciliation/ : liste courte réglée d'avance (outil-acas-early-conciliation-sv) dans « outil-acas-early-conciliation » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/court-fees/ : liste courte réglée d'avance (outil-court-fees-j) dans « outil-court-fees » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/divorce-cost/ : liste courte réglée d'avance (outil-divorce-cost-fin) dans « outil-divorce-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/employment-tribunal-claim/ : liste courte réglée d'avance (outil-employment-tribunal-claim-sv) dans « outil-employment-tribunal-claim » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/no-win-no-fee-medical-negligence/ : liste courte réglée d'avance (outil-no-win-no-fee-medical-negligence-r) dans « outil-no-win-no-fee-medical-negligence » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/real-estate-lawyer-cost/ : liste courte réglée d'avance (outil-real-estate-lawyer-cost-z) dans « outil-real-estate-lawyer-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/solicitor-costs/ : liste courte réglée d'avance (outil-solicitor-costs-b) dans « outil-solicitor-costs » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/solicitor-costs/ : liste courte réglée d'avance (outil-solicitor-costs-g) dans « outil-solicitor-costs » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 13 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 18 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (28 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 26 page(s) lues dans dist ; licences citées : OGL ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : huntseasonmap.com (19 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 15 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/16 page(s) où le terme-clé du titre manque {}
+check-charte : 44 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 9 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour a435a4a (reports/logs/.statique-ok)
