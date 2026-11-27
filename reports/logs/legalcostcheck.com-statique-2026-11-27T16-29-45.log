@@ -1,0 +1,113 @@
+
+> legalcostcheck.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> legalcostcheck.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:29:47 [types] Generated 36ms
+16:29:47 [build] output: "static"
+16:29:47 [build] mode: "static"
+16:29:47 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com/dist/
+16:29:47 [build] Collecting build info...
+16:29:47 [build] ✓ Completed in 59ms.
+16:29:47 [build] Building static entrypoints...
+16:29:48 [vite] ✓ built in 1.28s
+16:29:49 [vite] ✓ built in 655ms
+16:29:49 [build] Rearranging server assets...
+
+ generating static routes 
+16:29:49   ├─ /404.html (+10ms) 
+16:29:49   ├─ /embed/court-fee-calculator/index.html (+17ms) 
+16:29:49   ├─ /en/about/index.html (+5ms) 
+16:29:49   ├─ /en/contact/index.html (+4ms) 
+16:29:49   ├─ /en/cookies/index.html (+4ms) 
+16:29:49   ├─ /en/editorial-policy/index.html (+3ms) 
+16:29:49   ├─ /en/legal-notice/index.html (+3ms) 
+16:29:49   ├─ /en/method/index.html (+13ms) 
+16:29:49   ├─ /en/privacy/index.html (+5ms) 
+16:29:49   ├─ /en/widget/index.html (+4ms) 
+16:29:49   ├─ /en/court-fees/index.html (+9ms) 
+16:29:49   ├─ /en/employment-tribunal/index.html (+12ms) 
+16:29:49   ├─ /en/lawyer-fees/index.html (+7ms) 
+16:29:49   ├─ /en/legal-aid/index.html (+12ms) 
+16:29:49   ├─ /en/no-win-no-fee-solicitors/index.html (+11ms) 
+16:29:49   ├─ /en/employment-tribunal-claim/index.html (+9ms) 
+16:29:49   ├─ /en/legal-aid-eligibility/index.html (+6ms) 
+16:29:49   ├─ /en/no-win-no-fee-medical-negligence/index.html (+5ms) 
+16:29:49   ├─ /en/small-claims-court-fees/index.html (+5ms) 
+16:29:49   ├─ /en/solicitor-costs/index.html (+5ms) 
+16:29:49   ├─ /en/acas-early-conciliation/index.html (+5ms) 
+16:29:49   ├─ /en/legal-aid-family-law/index.html (+4ms) 
+16:29:49   ├─ /en/no-win-no-fee-work-solicitors/index.html (+3ms) 
+16:29:49   ├─ /en/real-estate-lawyer-cost/index.html (+3ms) 
+16:29:49   ├─ /en/divorce-cost/index.html (+4ms) 
+16:29:49   ├─ /en/index.html (+6ms) 
+16:29:49   ├─ /index.html (+5ms) 
+16:29:49 ✓ Completed in 216ms.
+
+16:29:49 [build] ✓ Completed in 2.20s.
+16:29:49 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:29:49 [build] 27 page(s) built in 2.29s
+16:29:49 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 17 page(s)
+typo-nbsp: 184 tiret(s) cadratin remplacé(s) par une virgule
+check-snippets : 18 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/legalcostcheck.com
+
+
+ Test Files  10 passed (10)
+      Tests  171 passed (171)
+   Start at  16:29:54
+   Duration  1.17s (transform 2.82s, setup 0ms, import 4.36s, tests 1.48s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 18 pages indexables, 0 à corriger
+
+. : 18 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 26 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 30 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 94 source(s) (81 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 5 bloquée(s) aux robots
+  ? 403 https://www.qcat.qld.gov.au/case-types/debt-disputes  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/courts-system/small-claims-court/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/civil-law/taking-and-appealing-a-civil-case/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/courtroom/solicitors/  (à vérifier à la main)
+  ? 403 https://www.citizensinformation.ie/en/justice/civil-law/injuries-resolution-board/  (à vérifier à la main)
+   (avertissement) /en/acas-early-conciliation/ : liste courte réglée d'avance (outil-acas-early-conciliation-sv) dans « outil-acas-early-conciliation » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/court-fees/ : liste courte réglée d'avance (outil-court-fees-j) dans « outil-court-fees » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/divorce-cost/ : liste courte réglée d'avance (outil-divorce-cost-fin) dans « outil-divorce-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/employment-tribunal-claim/ : liste courte réglée d'avance (outil-employment-tribunal-claim-sv) dans « outil-employment-tribunal-claim » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/no-win-no-fee-medical-negligence/ : liste courte réglée d'avance (outil-no-win-no-fee-medical-negligence-r) dans « outil-no-win-no-fee-medical-negligence » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/real-estate-lawyer-cost/ : liste courte réglée d'avance (outil-real-estate-lawyer-cost-z) dans « outil-real-estate-lawyer-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/solicitor-costs/ : liste courte réglée d'avance (outil-solicitor-costs-b) dans « outil-solicitor-costs » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/solicitor-costs/ : liste courte réglée d'avance (outil-solicitor-costs-g) dans « outil-solicitor-costs » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 13 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 18 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (28 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 26 page(s) lues dans dist ; licences citées : OGL ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : huntseasonmap.com (19 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 15 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 1/16 page(s) où le terme-clé du titre manque {'1er paragraphe': 1}
+  /en/                                          « Small Claims Court Fees » absent de : 1er paragraphe
+      1er § : Pick your court, type what you are owed: see the fee to file, the hearing fee and the limi

@@ -1,0 +1,15 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+03 /en/court-fees/ → /en/court-fees/?j=ew&amt=1850 (gestes : taper=#outil-court-fees-amt=1850)
+03 même page, replis ouverts (« 03-en-court-fees-1850-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+04 /en/employment-tribunal-claim/ → /en/employment-tribunal-claim/?ev=2026-11-06&sv=long&ec=0&a=2026-11-17&b=2026-12-12 (gestes : taper=#outil-employment-tribunal-claim-ev=2026-11-06)
+04 même page, replis ouverts (« 04-en-employment-tribunal-claim-2026-11-06-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /en/divorce-cost/ → /en/divorce-cost/?j=ew&fin=0&law=0&h=0&r=0&pc=1 (gestes : cliquer=[aria-labelledby=outil-divorce-cost-pc-label] [data-choix="1"])
+05 même page, replis ouverts (« 05-en-divorce-cost-1-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /en/legal-aid-eligibility/ → /en/legal-aid-eligibility/?c=ew&couple=0&kids=0&gross=1900&tax=160&housing=700&care=0&cap=2000&pass=1&emp=1&dv=0 (gestes : choisir=#outil-legal-aid-eligibility-dv=0 · cliquer=[aria-labelledby=outil-legal-aid-eligibility-pass-label] [data-choix="1"])
+06 même page, replis ouverts (« 06-en-legal-aid-eligibility-0-1-replis-… »)
