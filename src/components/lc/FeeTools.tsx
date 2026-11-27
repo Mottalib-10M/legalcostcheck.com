@@ -41,8 +41,9 @@ export function RatesTool({ id, methodHref }: { id: string; methodHref?: string 
       </>}
       result={<>
         <MentionExemple lang="en" touched={touched} suppose="Example for 10 hours by a grade B solicitor outside London" />
-        <Head label="Cost at the guideline rate, VAT included" value={money(b.total, 'GBP')} />
-        <Rows rows={[['Guideline hourly rate', `${money(rate, 'GBP')} an hour`], ['Fees', money(b.fees, 'GBP')], [`VAT ${Math.round(taxRate('uk') * 100)}%`, money(b.tax, 'GBP')], ['Disbursements', money(b.disbursements, 'GBP')], ['Total', money(b.total, 'GBP'), true]]} />
+        {/* Trame 2026-11-27 : l'argent dans les lignes, le tarif de référence (barème) sous le gros chiffre. */}
+        <Head label="Cost at the guideline rate, VAT included" value={money(b.total, 'GBP')} sub={`${n(v.h)} hours at the guideline rate of ${money(rate, 'GBP')} an hour`} />
+        <Rows rows={[['Fees', money(b.fees, 'GBP')], [`VAT ${Math.round(taxRate('uk') * 100)}%`, money(b.tax, 'GBP')], ...(b.disbursements ? [['Disbursements', money(b.disbursements, 'GBP')] as [string, string]] : []), ['Total', money(b.total, 'GBP'), true]]} />
         <Note>Guideline rates from {displayIso(P.rates.from)} are what courts start from when one side is ordered to pay the other’s costs. Your own solicitor may charge more or less: the rate in your client care letter is the one that binds you.{methodHref && <> <a href={methodHref} className="underline">Method</a>.</>}</Note>
         <Actions text={`${grade} grade, ${band}: ${money(rate, 'GBP')}/h; ${n(v.h)} h = ${money(b.total, 'GBP')} incl. VAT.`} />
       </>} />

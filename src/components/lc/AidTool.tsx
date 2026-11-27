@@ -6,7 +6,6 @@
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
-import MentionExemple from '../calc/MentionExemple';
 import { Shell, Head, Rows, Note } from '../calc/kit';
 import Actions from './Actions';
 import { useVals, n } from './state';
@@ -74,10 +73,16 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
   else rows.push([c === 'nsw' ? 'Your income' : 'Household gross income', `${m(i.gross)} ${K.per}`], ['Income limit for your household', `${m(r.grossLimit)} ${K.per}`]);
   if (r.capitalLimit) rows.push(['Savings limit', m(r.capitalLimit)]);
   if (r.contribution && ew) rows.push(['Part you would pay each month (contribution)', m(r.contribution), true]);
+  // Trame 2026-11-27 (D) : le verdict en gros, le seuil qui le décide en ligne secondaire ; tu tant que les valeurs sont
+  // celles de l'exemple (testeurs du tour 12 : « See below » / « fill in above », coches de l'exemple jugées en boucle).
+  const ex = !Object.keys(touched).length;
+  const seuil: [string, string] = r.reason === 'capital' || r.reason === 'passported' ? ['Savings limit', m(r.capitalLimit ?? 0)]
+    : usesNet && r.reason !== 'gross' ? ['Limit for money left', `${m(r.disposableLimit)} ${K.per}`]
+    : [ew ? 'Limit for income before tax' : 'Income limit for your household', `${m(r.grossLimit)} ${K.per}`];
   const texte = `${K.name} legal aid money test: ${verdict}. ${reason[r.reason] ?? ''}`;
 
   return (
-    <Shell id={id}
+    <Shell id={id} lang="en" exemple={{ touched, suppose: `Example for a single person in ${K.name}` }}
       form={<>
         <SelectField id={`${id}-c`} label="Where your case is" value={c} onChange={changeCountry} options={(Object.keys(C) as Ctry[]).map((x) => ({ value: x, label: `${C[x].name} (${C[x].body})` }))} />
         {ew && <p className="rounded-lg border-l-4 border-navy-700 bg-navy-50 p-3 text-sm text-navy-900"><strong>First, the type of case.</strong> In England and Wales, legal aid rarely pays for a divorce, a debt, a money claim or a work dispute. <strong>But if your husband, wife or partner has abused you</strong> (hit, threatened, or controlled your money), or a child is at risk, you may get it, divorce included. It also covers losing your home and crime. If that is you, fill this in to check the money test. <a href="/en/legal-aid-family-law/" className="font-semibold underline">Legal aid for divorce and children →</a><br /><strong>No abuse?</strong> Legal aid will almost never pay for a divorce. What can help you is Help with Fees, which can cut the court fee to little or nothing on a low income or Pension Credit (the government’s own form, online or on paper; Citizens Advice can help you fill it in): <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="font-semibold underline">check Help with Fees →</a><br /><strong>On Pension Credit (Guarantee Credit) or Universal Credit?</strong> The income part of the test is skipped: only your savings are checked.</p>}
@@ -109,13 +114,12 @@ export default function AidTool({ id, country = 'ew', family = false, methodHref
         <a href="https://www.gov.uk/get-help-with-court-fees" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: check Help with Fees (GOV.UK) →</a>
         <a href="/en/divorce-cost/" className="mt-2 block text-center text-sm font-semibold text-accent-700 underline">See the full cost of a divorce →</a>
       </> : <>
-        <MentionExemple lang="en" touched={touched} suppose={`Example for a single person in ${K.name}`} />
-        <Head label={Object.keys(touched).length ? `${K.body}: money test` : `Example: a person on ${m(i.gross)} ${K.per}`} value={Object.keys(touched).length ? verdict : 'Your answer: fill in above'} sub={Object.keys(touched).length ? undefined : `This example person is ${verdict.toLowerCase()}. It is not you: put in your own figures to see your answer.`} rappel={Object.keys(touched).length ? (r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify') : 'See below'} />
-        <p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
-        <Rows rows={rows} />
+        <Head label={ex ? `${K.body}: money test` : seuil[0]} value={seuil[1]} verdict reponse={verdict} rappel={r.verdict === 'no' ? 'Over the limit' : 'Likely to qualify'} />
+        {!ex && <><p className="mt-2 text-sm font-semibold text-navy-900" data-raison>{reason[r.reason]}</p>
+        <Rows rows={rows} /></>}
         {ew && Object.keys(touched).length > 0 && r.verdict !== 'no' ? <a href="https://find-legal-advice.justice.gov.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: find a legal aid solicitor near you (GOV.UK) →</a>
           : <a href="https://www.citizensadvice.org.uk/" target="_blank" rel="nofollow noopener" className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-accent-700 px-4 py-2 text-center font-semibold text-white no-underline hover:bg-accent-800">Next step: free advice from Citizens Advice →</a>}
-        {ew && r.verdict !== 'no' && <p className="mt-2 text-sm font-semibold text-navy-900">Under the limit is not a yes: for a divorce without abuse, legal aid still won’t usually pay. Help with Fees can cover the court fee.</p>}
+        {!ex && ew && r.verdict !== 'no' && <p className="mt-2 text-sm font-semibold text-navy-900">Under the limit is not a yes: for a divorce without abuse, legal aid still won’t usually pay. Help with Fees can cover the court fee.</p>}
         <Note>This checks money only. Legal aid also depends on the type of case and on whether the case is strong enough, which only the legal aid body decides.{methodHref && <> <a href={methodHref} className="underline">How the test works</a>.</>}</Note>
         <Actions text={texte} />
       </>} />

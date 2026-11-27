@@ -1293,5 +1293,13 @@
   "onDefence": 77,
   "nswCorp": 358,
   "ncatLow": 64
+ },
+ "exemple": {
+  "description": {
+   "en": "Example for a small claim of £2,000"
+  },
+  "valeurs": {
+   "amt": 2000
+  }
  }
 }
