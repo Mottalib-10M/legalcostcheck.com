@@ -7,7 +7,7 @@ export default function Toggle({ id, label, options, value, onChange, className 
           colonne, libellés repliés sur deux lignes au besoin. */}
       <div className="grid min-h-12 w-fit min-w-[9rem] max-w-full grid-flow-col auto-cols-fr gap-1 self-start rounded-lg border border-navy-300 bg-white p-1">
         {options.map((o) => (
-          <button key={o.value} type="button" onClick={() => onChange(o.value)} aria-pressed={value === o.value}
+          <button key={o.value} type="button" data-choix={o.value} onClick={() => onChange(o.value)} aria-pressed={value === o.value}
             className={`h-full min-w-0 rounded-md px-2 py-1 text-sm leading-tight [overflow-wrap:anywhere] sm:px-4 font-semibold transition-colors ${value === o.value ? 'bg-accent-600 text-white' : 'border border-navy-200 text-navy-800 hover:bg-navy-50'}`}>{value === o.value ? `✓ ${o.label}` : o.label}</button>
         ))}
       </div>
