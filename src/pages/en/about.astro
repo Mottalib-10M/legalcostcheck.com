@@ -10,7 +10,7 @@ const nSources = Object.keys(P.sources).length;
 const nForums = Object.keys(P.juris).length;
 ---
 <PageLayout title="Legal Cost Check: who publishes it and how it is funded" description="Who is behind Legal Cost Check, why it compares court fees, legal aid tests and no-win-no-fee cuts in five countries, its funding and how to report errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Legal Cost Check</h1></header>
+  <header class="bandeau -mx-4 mb-8 px-4 pb-6 pt-5 sm:pt-6"><h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">About Legal Cost Check</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Legal Cost Check is published by Radif Partners, a small independent publisher of free calculators. It started from a plain observation: before deciding to claim back a deposit, sign a no-win-no-fee agreement or apply for legal aid, people want a number, and the places that hold the number rarely give it. Court services publish fee tables in PDF form, legal aid bodies publish thresholds in keycards written for solicitors, and the firms that rank for “no win no fee” ask for a phone number before they say what you would keep.</p>

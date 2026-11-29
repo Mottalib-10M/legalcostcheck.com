@@ -66,7 +66,8 @@ export function Shell({ form, result, id, after, rappel = true, lang = 'en', exe
         </button>
       )}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5"><p data-en-direct className="text-xs text-navy-700">{libellesTrame(lang).enDirect}</p>{form}</form>
+        {/* Formulaire collant sur ordinateur (§17.2, seuil 250 px) : quand le résultat détaillé est bien plus long, plus de grand vide sous les champs. */}
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20"><p data-en-direct className="text-xs text-navy-700">{libellesTrame(lang).enDirect}</p>{form}</form>
         {/* lg:sticky en HAUT de la colonne de droite (ordinateur) : admis, il ne recouvre rien. */}
         {/* Pas encore de résultat (outil qui attend un premier choix) : bloc présent mais sans carte vide. */}
         <div ref={card} aria-live="polite" data-resultat className={result == null ? '' : 'mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0'}>

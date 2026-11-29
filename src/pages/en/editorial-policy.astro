@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="How Legal Cost Check reads court fee orders and legal aid rules, who answers for each figure, when they are reread, how 2027 changes are dated and how errors are corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header class="bandeau -mx-4 mb-8 px-4 pb-6 pt-5 sm:pt-6"><h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">Editorial policy and corrections</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A fee shown too low makes someone short at the counter; a legal aid threshold shown too high sends someone to an application they will lose. These are the rules we hold ourselves to.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, threshold and cap shown here. Any figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Official sources only</h2>

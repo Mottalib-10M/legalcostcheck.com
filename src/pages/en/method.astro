@@ -22,7 +22,7 @@ const aw = M.unfairAward(45, 6, 650, 15000, P.work.awards.from);
 const sources = Object.values(P.sources);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header class="bandeau -mx-4 mb-8 px-4 pb-6 pt-5 sm:pt-6"><h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every figure the calculators use sits in one file, <code>src/data/params-2026.json</code>, read against official sources on {d(P.retrieved_at)}. No page types a figure by hand: the text and the calculators read the same file. Where an official page could not confirm a rule, the site leaves it out instead of guessing.</p>
     <h2>1. Court and tribunal fees</h2>
