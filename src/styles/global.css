@@ -157,7 +157,7 @@ main td[data-long] { text-align: left; }
 .bandeau { box-shadow: 0 0 0 100vmax var(--lc-rouge); clip-path: inset(0 -100vmax); }
 .section-alt { box-shadow: 0 0 0 100vmax var(--lc-marine-clair); clip-path: inset(0 -100vmax); }
 /* 2026-11-29 (check-rendu 12, MASTERFACTORY §10.3) : fil d'Ariane dans le bandeau du titre, aucune bande blanche sous l'en-tête. */
-main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] { background: var(--lc-rouge); box-shadow: 0 2px 0 100vmax var(--lc-rouge); clip-path: inset(0 -100vmax -2px); position: relative; z-index: 1; padding-bottom: .25rem; }
+main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] { background: var(--lc-rouge); border-image: conic-gradient(var(--lc-rouge) 0 0) fill 0 / 0 / 0 100vmax 2px; position: relative; z-index: 1; padding-bottom: .25rem; }
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] :is(nav, ol, li, a, span, p, time) { color: #fff !important; }
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main:not(:has(> [data-fil])) > div:first-child:has(:is(.hero, .hero-band, .bandeau, [data-hero])) { padding-top: 0 !important; }
 main > [data-hero] { margin-top: 0 !important; }
