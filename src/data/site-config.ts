@@ -10,7 +10,8 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+// Date tirée de git par scripts/date-maj.mjs (prebuild), MASTERFACTORY IV.8.2.
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of free legal-cost checkers for England and Wales, Scotland, Northern Ireland, Ireland, Canada, Australia and New Zealand: court fees, small claims, legal aid means tests and no-win-no-fee deductions"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the court fee orders, legal aid means-test rules and lawyers' fee regulations published by each court service, legal aid body and legislature, dates every figure, and turns them into checkers that run in your browser: the fee for your claim, whether your income passes the means test, what a success fee leaves you. It is not a law firm, a claims company or a court, and it refers no one to a lawyer."};

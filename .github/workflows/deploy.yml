@@ -9,6 +9,9 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # Reconstruction quotidienne, sans commit : les champs date par défaut suivent le jour (__BUILD_DAY__).
+  schedule:
+    - cron: "10 0 * * *"
 
 permissions:
   contents: read
